@@ -53,6 +53,8 @@ const allVacancies = await getCollection('careers', ({ data }) => {
 
     </div>
 
+    {allVacancies.length > 0 && (
+
     <div id="allVacancies" class="vac-list relative z-[2] w-[90%] lg:w-[45%]
                 mt-[-50px] md:mt-[-50px] lg:mt-[-760px]
                 mb-[70px] lg:mb-[210px] self-end flex flex-col gap-3 md:gap-4 px-4 md:px-0">
@@ -98,6 +100,8 @@ const allVacancies = await getCollection('careers', ({ data }) => {
         })}
 
     </div>
+
+    )}
 
     <div class="vac-lookout lg:hidden w-[88%] mt-0 mb-[100px] self-end px-4">
         <p class="text-[18px] text-gray-600 mb-6">{lookoutText}</p>
