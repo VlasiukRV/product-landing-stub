@@ -26,7 +26,7 @@ The site will be available at: `http://localhost:4321`
 
 ## 2. Production Mode
 
-In this mode, all projects are built via `npm run build:all`. Files are copied into the Nginx container, which serves them over ports `8091–8097`.
+In this mode, all projects are built via `npm run build:all`. Files are copied into the Nginx container, which serves them over ports `8091–8101`.
 
 ### Building and Running:
 
@@ -50,4 +50,5 @@ docker-compose up -d nginx-prod
 | 8097 | Auto Body Shop    | /auto-body-shop                |
 | 8098 | Uptaget Co        | /uptarget-co                   |
 | 8099 | Roast Order       | /roast-order                   |
-| 8100 | Quick Test        | /quick-test                   |
+| 8100 | Quick Test        | /quick-test                    |
+| 8101 | College Website   | /college-website               |
