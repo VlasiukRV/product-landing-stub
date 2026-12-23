@@ -48,5 +48,7 @@ When working on a task: update its checklist and status, and add a short summary
 
 ## Docs
 
+Every site has `projects/<site>/README.md`: read it before changing the site, and update it
+when pages, data formats or behaviour change.
 Keep `docs/ARCHITECTURE.md` in sync with structural changes (sites, ports, build, Nginx).
 Remove items from its "Known issues" list when they are fixed.

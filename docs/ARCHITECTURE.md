@@ -51,6 +51,8 @@ together in **one** Nginx Docker image, where each site is served on its own por
 | 8100 | `quick-test` | quick-test.tsb-enterprise.com | Quiz app; tests are JSON files in `src/data/`. |
 | 8101 | `college-website` | college-website.tsb-enterprise.com | Multi-page college site (Ukrainian content), JSON-driven schedule/staff/professions. |
 
+Each site has its own `projects/<site>/README.md` with pages, data formats and site-specific notes.
+
 ## Site anatomy
 
 ```
@@ -114,7 +116,9 @@ The backend itself is **not** in this repository.
 - **Build output path mismatch:** sites build to `storage/<site>`, but the Dockerfile `builder`
   stage creates an empty `public_html/` and the `prod` stage copies `/app/public_html` into Nginx.
   Check that the prod image actually contains the built sites.
-- `auto-body-shop/src/components/BookingForm.astro` posts to a placeholder URL
-  (`https://your-fastapi-domain.com/api/booking`).
+- auto-body-shop booking forms only simulate sending (task 004).
+- college-website: both schedule JSON files have `"id": "group-b"`.
+- uptarget-co `/welcome` is protected only on the client side (see `projects/uptarget-co/README.md`).
+- Leftovers not used by the build: `projects/owl-solution/owl-solution-engine/`, `projects/vlasiuk-me/css/`.
 - Four sites duplicate the base config instead of calling `getBaseConfig`.
 - No linting, formatting, type-checking or tests are configured.
