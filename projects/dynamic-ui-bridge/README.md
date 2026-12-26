@@ -29,7 +29,7 @@ SITE_NAME=dynamic-ui-bridge npm run build   # -> storage/dynamic-ui-bridge/
 | `Access.astro` | `#access` – access checklist and the demo role table. |
 | `RunIt.astro` | `#run` – tech stack and three facts. |
 | `FinalCall.astro` | Final call to action with waves. |
-| `Footer.astro` | Logo, year, links. |
+| `Footer.astro` | TSB company logo, year, links. |
 | `Wave.astro`, `SvgSprite.astro` | Shared decorative waves and the `#waves` / `#check` SVG symbols. |
 
 Texts live in arrays at the top of each component (steps, features, checks, role rows, stack, facts).
@@ -50,7 +50,7 @@ lead paragraph restores explicitly.
 ## Images
 
 - `src/assets/img/` – `app-icon.png` and the four screenshots; Astro converts them to responsive WebP.
-- `public/img/` – `logo.svg`, `mark.svg` (favicon), served as-is.
+- `public/img/` – `logo.svg`, `mark.svg` (favicon), `tsb-logo-dark.svg` (footer), served as-is.
 
 ## Notes
 
