@@ -1,0 +1,151 @@
+---
+const checks = [
+    { title: 'Checked on the server, every request.',
+      text: 'The menu and the actions follow the role; a closed table looks as if it did not exist.' },
+    { title: 'Closed by default.',
+      text: 'A new table found by a scan is open to administrators only, until a role is given access.' },
+    { title: 'Read-only connections.',
+      text: 'Mark a connection read only, and nobody writes to it, administrators included.' },
+    { title: 'Your brand, per account.',
+      text: 'Each account sets its own name, logo and colours of the accent, header and menu.' },
+];
+
+// Demo role: [read, create, update, delete] per group of tables.
+const roleRows: { tables: string; grants: [boolean, boolean, boolean, boolean] }[] = [
+    { tables: 'Products, Categories', grants: [true, false, false, false] },
+    { tables: 'Customers, Orders', grants: [true, true, true, false] },
+    { tables: 'Order items, Tasks', grants: [true, true, true, true] },
+    { tables: 'Everything else', grants: [false, false, false, false] },
+];
+const actions = ['Read', 'Create', 'Update', 'Delete'];
+---
+<section class="block band" id="access">
+    <div class="wrap split">
+        <div>
+            <p class="eyebrow">Access and accounts</p>
+            <h2>Each team sees <em>only its own.</em></h2>
+            <p class="lead intro">
+                Accounts keep databases apart; an account can have any number of connections. Roles decide who may read, create,
+                change or delete in each table.
+            </p>
+            <ul class="checks">
+                {checks.map((c) => (
+                    <li>
+                        <svg width="20" height="20" aria-hidden="true"><use href="#check"/></svg>
+                        <span><b>{c.title}</b> {c.text}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+        <div class="card roles">
+            <table>
+                <caption class="eyebrow">Role "Sales" in the demo</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Table</th>
+                        {actions.map((a) => <th scope="col" class="c">{a}</th>)}
+                    </tr>
+                </thead>
+                <tbody>
+                    {roleRows.map((row) => (
+                        <tr>
+                            <td>{row.tables}</td>
+                            {row.grants.map((ok, i) => (
+                                <td class:list={['c', ok ? 'yes' : 'no']}>
+                                    <span aria-hidden="true">{ok ? '✓' : '–'}</span>
+                                    <span class="sr-only">{ok ? `${actions[i]}: allowed` : `${actions[i]}: not allowed`}</span>
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <div class="note">Grants are set per connection, schema and table; "*" opens all of them at once.</div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+    }
+    .intro {
+        margin: 16px 0 32px;
+    }
+    .checks {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+    }
+    .checks li {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 12px;
+        font-size: 15px;
+    }
+    .checks svg {
+        color: var(--accent);
+        margin-top: 2px;
+    }
+    .checks b {
+        color: var(--heading);
+    }
+    .roles {
+        padding: 0;
+        overflow: hidden;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+    caption {
+        text-align: left;
+        padding: 16px 16px 0;
+        margin: 0;
+    }
+    th {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+        padding: 12px 16px;
+        background: var(--page);
+        border-bottom: 1px solid var(--line);
+    }
+    td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line-2);
+    }
+    tr:last-child td {
+        border-bottom: 0;
+    }
+    .c {
+        text-align: center;
+    }
+    .yes {
+        color: var(--accent);
+        font-weight: 700;
+    }
+    .no {
+        color: var(--muted-2);
+    }
+    .note {
+        padding: 12px 16px;
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        background: var(--page);
+    }
+    @media (max-width: 960px) {
+        .split {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

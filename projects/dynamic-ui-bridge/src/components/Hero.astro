@@ -1,18 +1,97 @@
-<section class="relative min-h-screen flex flex-col justify-center items-center text-center px-6 py-20 bg-gradient-to-br from-indigo-800 via-purple-900 to-slate-900 overflow-hidden">
-    <div class="absolute inset-0 z-0">
-        <img src="img/lending-hero-background-layer.webp" alt="DynamicUI" class="w-full h-full object-cover opacity-10"/>
-        <div class="absolute inset-0 bg-black opacity-30"></div>
-    </div>
+---
+import { Image } from 'astro:assets';
+import Wave from './Wave.astro';
+import appIcon from '../assets/img/app-icon.png';
+import { APP_URL } from '../data/site';
 
-    <div class="relative z-10 max-w-4xl mx-auto">
-        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight drop-shadow-lg">
-            <slot name="title" />
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-200 mb-10 leading-relaxed max-w-2xl mx-auto">
-            <slot name="description" />
-        </p>
-        <div class="flex flex-col sm:flex-row gap-5 justify-center">
-            <slot name="actions" />
+const chips = ['Lists', 'Forms', 'Relations', 'Roles', 'Datasets', 'Dashboards'];
+---
+<section class="hero">
+    <div class="wrap">
+        <div>
+            <p class="eyebrow">For PostgreSQL and MySQL databases</p>
+            <h1>Your database, <em>already an app.</em></h1>
+            <p class="lead">
+                DynamicUI Bridge reads the tables and relations of your database and builds lists, forms and a REST API from them.
+                You only shape how it looks: no code to write, no generated project to maintain.
+            </p>
+            <div class="actions">
+                <a class="btn btn-primary btn-lg" href={APP_URL}>Open the app</a>
+                <a class="btn btn-lg" href="#how">See how it works</a>
+            </div>
+            <ul class="chips" aria-label="What you get">
+                {chips.map((chip) => <li class="chip">{chip}</li>)}
+            </ul>
         </div>
+        <Image
+            class="picture"
+            src={appIcon}
+            widths={[320, 500, 1000]}
+            sizes="(max-width: 960px) min(70vw, 320px), 500px"
+            alt="A database, a gear with code and a window, joined by two arrows in a loop"
+            loading="eager"
+            fetchpriority="high"
+        />
     </div>
+    <Wave/>
 </section>
+
+<style>
+    .hero {
+        position: relative;
+        overflow: hidden;
+        background: #fff;
+        padding: 72px 0 190px;
+    }
+    .wrap {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+    }
+    /* the design relies on the browser default margin of <p>, which Tailwind preflight resets */
+    .lead {
+        margin: 1em 0;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+    }
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    .chip {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--accent-lite);
+        color: var(--accent-ink);
+    }
+    .picture {
+        justify-self: center;
+        width: min(100%, 500px);
+    }
+    @media (max-width: 960px) {
+        .wrap {
+            grid-template-columns: 1fr;
+        }
+        .picture {
+            width: min(70%, 320px);
+        }
+    }
+    @media (max-width: 640px) {
+        .hero {
+            padding: 40px 0 130px;
+        }
+    }
+</style>

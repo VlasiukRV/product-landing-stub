@@ -1,0 +1,29 @@
+---
+// Decorative waves at the bottom of a section (the section needs position: relative; overflow: hidden).
+---
+<div class="wave"><svg aria-hidden="true"><use href="#waves"/></svg></div>
+
+<style>
+    .wave {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+        transform: rotateX(180deg);
+        pointer-events: none;
+        z-index: 1;
+    }
+    .wave svg {
+        display: block;
+        width: calc(202% + 1.3px);
+        height: 170px;
+        fill: rgb(79 70 229 / 0.85);
+    }
+    @media (max-width: 640px) {
+        .wave svg {
+            height: 110px;
+        }
+    }
+</style>

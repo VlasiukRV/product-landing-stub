@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import list from '../assets/img/list.jpg';
+import form from '../assets/img/form.jpg';
+import chart from '../assets/img/chart.jpg';
+import metadata from '../assets/img/metadata.jpg';
+
+// One screenshot at a time, chosen by the tabs (arrow keys move between them).
+const shots = [
+    { key: 'list', label: 'List', src: list,
+      caption: 'A list: search, filters, a view saved for the team, grouping and sorting, and a switch between six ways to see it.' },
+    { key: 'form', label: 'Form', src: form,
+      caption: 'A record with its order items inside: related records are shown and picked by name, not by key.' },
+    { key: 'chart', label: 'Chart', src: chart,
+      caption: 'The same records as a chart: along a date by month, the sum of a column, split by another if needed.' },
+    { key: 'metadata', label: 'Metadata editor', src: metadata,
+      caption: 'The metadata editor: the tree of a connection on the left, the list, the form and every column on the right.' },
+];
+---
+<section class="block band" id="screens">
+    <div class="wrap">
+        <div class="head">
+            <p class="eyebrow">Screens</p>
+            <h2>What your users get</h2>
+            <p class="muted">Real screens of the demo: a small shop database, connected as it is.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Screens">
+            {shots.map((shot, i) => (
+                <button
+                    type="button"
+                    role="tab"
+                    id={`tab-${shot.key}`}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    aria-controls="shot"
+                    tabindex={i === 0 ? 0 : -1}
+                    data-shot={shot.key}
+                    data-caption={shot.caption}
+                >{shot.label}</button>
+            ))}
+        </div>
+        <figure class="card frame" id="shot" role="tabpanel" aria-labelledby={`tab-${shots[0].key}`}>
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dynamic-ui / app</span></div>
+            {shots.map((shot, i) => (
+                <Image
+                    src={shot.src}
+                    data-shot-img={shot.key}
+                    hidden={i !== 0}
+                    widths={[720, 1160, 1440]}
+                    sizes="(max-width: 1200px) calc(100vw - 40px), 1160px"
+                    alt={shot.caption}
+                    loading="lazy"
+                />
+            ))}
+        </figure>
+        <p class="caption" aria-live="polite" data-shot-caption>{shots[0].caption}</p>
+    </div>
+</section>
+
+<script>
+    const root = document.getElementById('screens');
+    if (root) {
+        const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+        const images = [...root.querySelectorAll<HTMLImageElement>('[data-shot-img]')];
+        const panel = root.querySelector<HTMLElement>('[role=tabpanel]');
+        const caption = root.querySelector<HTMLElement>('[data-shot-caption]');
+
+        const show = (tab: HTMLButtonElement) => {
+            tabs.forEach((t) => {
+                t.setAttribute('aria-selected', String(t === tab));
+                t.tabIndex = t === tab ? 0 : -1;
+            });
+            images.forEach((img) => {
+                img.hidden = img.dataset.shotImg !== tab.dataset.shot;
+            });
+            panel?.setAttribute('aria-labelledby', tab.id);
+            if (caption) caption.textContent = tab.dataset.caption ?? '';
+        };
+
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => show(tab));
+            tab.addEventListener('keydown', (e) => {
+                const step = ({ ArrowRight: 1, ArrowLeft: -1 } as Record<string, number>)[e.key];
+                if (!step) return;
+                const next = tabs[(i + step + tabs.length) % tabs.length];
+                next.focus();
+                show(next);
+            });
+        });
+    }
+</script>
+
+<style>
+    .tabs {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+    }
+    .tabs button {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .tabs button:hover {
+        background: var(--line-2);
+        color: var(--text);
+    }
+    .tabs button[aria-selected='true'] {
+        background: var(--accent-lite);
+        color: var(--accent-ink);
+        font-weight: 700;
+    }
+    .frame {
+        margin: 0;
+        overflow: hidden;
+    }
+    .bar {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        background: var(--page);
+    }
+    .bar i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--line);
+    }
+    .bar span {
+        margin-left: 12px;
+        font-size: 12px;
+        color: var(--muted-2);
+    }
+    .frame img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1440 / 900;
+    }
+    .frame img[hidden] {
+        display: none;
+    }
+    .caption {
+        margin: 16px 0 0;
+        color: #4b5563;
+        min-height: 3em;
+    }
+</style>

@@ -1,0 +1,89 @@
+---
+const steps = [
+    {
+        title: 'Connect',
+        text: 'Point it at a PostgreSQL or MySQL database. The password is kept encrypted, and addresses of the internal network are refused unless you allow them.',
+    },
+    {
+        title: 'Read',
+        text: 'A scan reads tables, keys and relations and turns them into metadata: types, lookups, one-to-many and many-to-many. When the schema changes, a rescan keeps your settings.',
+    },
+    {
+        title: 'Shape',
+        text: 'Give tables and fields their titles, choose the columns of a list and the layout of a form in the metadata editor. One save, and everyone sees it.',
+    },
+];
+---
+<section class="block" id="how">
+    <div class="wrap">
+        <div class="head">
+            <p class="eyebrow">How it works</p>
+            <h2>From a connection string to a working interface in <em>three steps.</em></h2>
+        </div>
+        <div class="steps">
+            {steps.map((step, i) => (
+                <article class="card step">
+                    <span class="num">{i + 1}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                </article>
+            ))}
+        </div>
+        <div class="card loop">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/>
+                <path d="M18.5 2v3.8h-3.8M5.5 22v-3.8h3.8"/>
+            </svg>
+            <span>
+                The loop closes: people edit records in the interface, and the changes go straight back to your own database.
+                No copy, no sync.
+            </span>
+        </div>
+    </div>
+</section>
+
+<style>
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    .step {
+        padding: 28px;
+        position: relative;
+    }
+    .num {
+        display: inline-grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--accent-lite);
+        color: var(--accent-ink);
+        font-weight: 800;
+        margin-bottom: 16px;
+    }
+    .step p {
+        margin: 10px 0 0;
+        color: #4b5563;
+        font-size: 15px;
+    }
+    .loop {
+        margin-top: 20px;
+        padding: 18px 24px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        font-size: 15px;
+        color: #4b5563;
+    }
+    .loop svg {
+        flex: none;
+        color: var(--accent);
+    }
+    @media (max-width: 960px) {
+        .steps {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

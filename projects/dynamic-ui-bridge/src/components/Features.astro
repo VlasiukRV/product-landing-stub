@@ -1,0 +1,84 @@
+---
+// `icon` is the inner markup of a 24x24 stroke icon.
+const features = [
+    { title: 'Six ways to see a table',
+      text: 'Table, side panel, cards, calendar, chart and a spreadsheet for editing many rows at once.',
+      icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>' },
+    { title: 'Forms that know relations',
+      text: 'Related records are picked by name, child rows are edited inside the form, many-to-many links are a list to tick.',
+      icon: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>' },
+    { title: 'Find anything',
+      text: 'Search, filters by the type of each column, sorting on three levels, value tabs and saved views for the whole team.',
+      icon: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>' },
+    { title: 'Groups, pivots, charts',
+      text: 'Group by any column or by day and month, with counts and sums; turn two columns into a pivot or a chart.',
+      icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
+    { title: 'Datasets',
+      text: 'The result of an SQL query, a MongoDB query or an HTTP API, with parameters, shown and analysed like a table, never written.',
+      icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>' },
+    { title: 'Dashboards',
+      text: 'Tiles of numbers and charts for each connection, each with filters of its own and a link to the data behind it.',
+      icon: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>' },
+    { title: 'CSV in and out',
+      text: 'Export the columns you choose, in your separator and decimal mark; import a file after a check of every row, in one transaction.',
+      icon: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>' },
+    { title: 'Bulk actions',
+      text: 'Change or delete the records you tick, or everything a search finds, in one step and with a count to confirm.',
+      icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="m14 17.5 2 2 4-4"/>' },
+];
+---
+<section class="block" id="features">
+    <div class="wrap">
+        <div class="head">
+            <p class="eyebrow">Features</p>
+            <h2>Everything a back office needs, <em>out of the box.</em></h2>
+        </div>
+        <div class="features">
+            {features.map((f) => (
+                <article class="card feature">
+                    <div class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={f.icon}/>
+                    </div>
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+    .feature {
+        padding: 24px;
+    }
+    .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--accent-lite);
+        color: var(--accent-ink);
+        margin-bottom: 16px;
+    }
+    .feature p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #4b5563;
+    }
+    @media (max-width: 960px) {
+        .features {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 640px) {
+        .features {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -40,7 +40,7 @@ together in **one** Nginx Docker image, where each site is served on its own por
 | Port | Folder | Public URL (`site`) | Notes |
 |------|--------|---------------------|-------|
 | 8091 | `owl-solution` | owl-solution.tsb-enterprise.com | Product landing. `owl-solution-engine/` holds legacy static HTML. |
-| 8092 | `dynamic-ui-bridge` | dynamic-ui.tsb-enterprise.com | Product landing. |
+| 8092 | `dynamic-ui-bridge` | dynamic-ui.tsb-enterprise.com | Product landing (design source in `input/dynamic-ui-bridge/`). |
 | 8093 | `real-time-speech-translator` | speech-translator.tsb-enterprise.com | Product landing. |
 | 8094 | `vlasiuk-me` | vlasiuk.me | Personal page. |
 | 8095 | `tsb-enterprise` | tsb-enterprise.com | Company site; `projects` content collection; dynamic form via API (`client_tsb`). |
@@ -122,3 +122,5 @@ The backend itself is **not** in this repository.
 - Leftovers not used by the build: `projects/owl-solution/owl-solution-engine/`, `projects/vlasiuk-me/css/`.
 - Four sites duplicate the base config instead of calling `getBaseConfig`.
 - No linting, formatting, type-checking or tests are configured.
+- `npm install` fails with `ERESOLVE`: `@astrojs/node@9` wants `astro@^5`, the root has `astro@^6`.
+  `@astrojs/node` is not used by any site (all are static). Works with `--legacy-peer-deps`.

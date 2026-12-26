@@ -1,0 +1,57 @@
+---
+import { APP_URL, NAV } from '../data/site';
+---
+<header class="top">
+    <div class="wrap">
+        <a class="logo" href="#" aria-label="DynamicUI Bridge, to the top">
+            <img src="/img/logo.svg" alt="DynamicUI Bridge" width="149" height="40"/>
+        </a>
+        <nav aria-label="Sections">
+            {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <a class="btn btn-primary" href={APP_URL}>Open the app</a>
+    </div>
+</header>
+
+<style>
+    .top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgb(255 255 255 / 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+    }
+    .wrap {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 68px;
+    }
+    .logo img {
+        height: 40px;
+        width: auto;
+    }
+    nav {
+        display: flex;
+        gap: 24px;
+        margin-left: auto;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    nav a {
+        color: var(--text);
+    }
+    nav a:hover {
+        color: var(--accent-ink);
+        text-decoration: none;
+    }
+    @media (max-width: 640px) {
+        nav {
+            display: none;
+        }
+        .btn {
+            margin-left: auto;
+        }
+    }
+</style>

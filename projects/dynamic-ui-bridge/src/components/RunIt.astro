@@ -1,0 +1,70 @@
+---
+const stack = ['FastAPI', 'SQLAlchemy 2', 'PostgreSQL', 'MongoDB', 'Vue 3', 'Nginx', 'Docker Compose'];
+const facts = [
+    { title: 'A REST API for every table',
+      text: 'The same metadata that builds the screens serves the data over a documented API (OpenAPI), with the same permissions.' },
+    { title: 'Metadata, not generated code',
+      text: 'The description of each table lives in MongoDB. Change a title or a list and it applies at once; there is nothing to rebuild.' },
+    { title: 'Behind your proxy',
+      text: 'Serve it at the root of a domain or under a path such as /app/, behind the nginx you already have.' },
+];
+---
+<section class="block" id="run">
+    <div class="wrap">
+        <div class="head center">
+            <p class="eyebrow">Run it</p>
+            <h2>Self-hosted, <em>one command.</em></h2>
+            <p class="lead center">The whole system starts with Docker Compose next to your databases: the data stays on your own servers.</p>
+        </div>
+        <ul class="stack" aria-label="Built with">
+            {stack.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="facts">
+            {facts.map((f) => (
+                <article class="card fact">
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .stack li {
+        padding: 8px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+    }
+    .fact {
+        padding: 24px;
+    }
+    .fact p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #4b5563;
+    }
+    @media (max-width: 960px) {
+        .facts {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

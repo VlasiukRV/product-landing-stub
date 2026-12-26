@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Wave from './Wave.astro';
+import appIcon from '../assets/img/app-icon.png';
+import { APP_URL } from '../data/site';
+---
+<section class="final">
+    <Image class="bg" src={appIcon} width={460} densities={[1, 2]} alt="" loading="lazy"/>
+    <div class="wrap">
+        <h2>See your data as an app <em>today.</em></h2>
+        <p class="lead">Open the demo, or connect your own database and get lists and forms in minutes.</p>
+        <a class="btn btn-primary btn-lg" href={APP_URL}>Open the app</a>
+    </div>
+    <Wave/>
+</section>
+
+<style>
+    .final {
+        position: relative;
+        overflow: hidden;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        padding: 96px 0 200px;
+        text-align: center;
+    }
+    .wrap {
+        position: relative;
+        z-index: 2;
+    }
+    .bg {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(90vw, 460px);
+        transform: translate(-50%, -50%);
+        opacity: 0.1;
+        pointer-events: none;
+    }
+    .lead {
+        margin: 16px auto 32px;
+    }
+</style>
