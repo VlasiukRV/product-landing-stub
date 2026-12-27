@@ -1,6 +1,6 @@
 # 001: Fix build output path in the production Docker image
 
-- **Status:** todo
+- **Status:** cancelled
 - **Site(s):** infra
 - **Created:** 2026-12-23
 
@@ -24,3 +24,5 @@ mounts no volumes for `nginx-prod`, so Nginx most likely serves empty roots.
 - `docker-compose up -d nginx-prod` serves each site on its port.
 
 ## Notes
+Cancelled 2026-12-27: production is deployed by a separate mechanism, so the `builder` and `prod` stages and
+the `nginx-prod` service were removed. The Docker setup is now for development only.

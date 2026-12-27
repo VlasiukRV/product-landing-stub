@@ -56,7 +56,6 @@ The request said "R3"; this plan assumes **Cloudflare R2**. With AWS S3 only ste
       quick-test and roast-order to `getBaseConfig` first, so it is set in one place.
 - [ ] Dev: serve `media/<site>/` locally when `ASSETS_URL` is empty, so offline work is still possible.
 - [ ] Add `scripts/sync-media.sh` (`rclone copy`, no deletes) and run it **before** the site deploy.
-- [ ] Exclude `media/` from the Docker build context (`.dockerignore`).
 
 ### 4. Migrate site by site
 - [ ] Pilot: tsb-enterprise (small, few paths).
@@ -82,7 +81,8 @@ Files stay in `public/img/` for one release: clear `ASSETS_URL` and rebuild.
 ## Notes
 - quick-test: the Slovenia map highlights Slovakia (wrong source file, also before the WebP conversion).
 - quick-test: the Spain map does not highlight the country.
-- Task 001 (empty Docker output) must be fixed first if the sites are deployed with this Dockerfile.
 - Do it after `astro-7` is merged, both change the Astro configs.
 - Deleting files does not shrink the git history; rewriting it is a separate decision.
-- Open questions: R2 or S3; assets domain; is DNS of that domain on Cloudflare; how production is deployed.
+- Open questions: R2 or S3; assets domain; is DNS of that domain on Cloudflare.
+- Production is built by the Synapse site builder (see "Production builds" in `docs/ARCHITECTURE.md`), so
+  `ASSETS_URL` must be available to that builder.

@@ -7,14 +7,15 @@ Project documentation for the `product-landing-stub` Astro monorepo.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Repository layout, site list and ports, shared config, API proxying, build/deploy flow, known issues. |
 | [Tasks/](Tasks/README.md) | Task files: one Markdown file per task, with the format and workflow. |
 | `../projects/<site>/README.md` | Per-site docs: pages, data/content formats, interactive parts, known issues. |
-| [../README.md](../README.md) | Quick start: running dev and prod with Docker. |
+| [../README.md](../README.md) | Quick start: running sites in Docker for development. |
 | [../CLAUDE.md](../CLAUDE.md) | Working rules for Claude Code in this repo. |
 
 ## Quick facts
 
 - 11 static Astro sites in `projects/`, one shared `package.json`.
 - Vue 3 islands, Tailwind CSS 4, nanostores.
-- Production: one Nginx container, one port per site (8091–8101).
+- Development: `docker compose up <site> [<site> ...]`, one port per site (8091–8101).
+- Production is deployed by a separate mechanism outside this repository.
 - Dynamic forms call `/api/*`, which is proxied to an external backend on `host.docker.internal:8000`.
 
 ## Keeping docs up to date

@@ -1,23 +1,89 @@
-version: '3.3'
+# Development only. One service per site, each on its own port:
+#
+#   docker compose up <site> [<site> ...]              dev servers with hot reload
+#   docker compose run --rm <site> npx astro build     static build -> storage/<site>/
+#
+# Every service has a profile, so a bare `docker compose up` does not start all sites at once.
+
+x-site: &site
+  image: astro-dev:local
+  build: .
+  command: npx astro dev --host 0.0.0.0
+  environment:
+    # File change events do not reach the container from Windows and macOS hosts.
+    CHOKIDAR_USEPOLLING: "true"
+    CHOKIDAR_INTERVAL: "500"
+    ASTRO_TELEMETRY_DISABLED: "1"
+  volumes:
+    - ./projects:/app/projects
+    - ./storage:/app/storage
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
 
 services:
 
-  dev-server:
-    image: astro-dev:local
-    environment:
-      - SITE_NAME=${SITE_NAME}
-    volumes:
-      - .:/app
-      - /app/node_modules
-    command: sh -c "cd projects/$SITE_NAME && npx astro dev --host 0.0.0.0"
-    ports:
-      - "4001:4001"
-      - "4321:4321"
+  owl-solution:
+    <<: *site
+    profiles: [owl-solution]
+    working_dir: /app/projects/owl-solution
+    ports: ["8091:4321"]
 
-  nginx-prod:
-    image: astro-prod:local
-    container_name: astro-prod
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    ports:
-      - "8091-8101:8091-8101"
+  dynamic-ui-bridge:
+    <<: *site
+    profiles: [dynamic-ui-bridge]
+    working_dir: /app/projects/dynamic-ui-bridge
+    ports: ["8092:4321"]
+
+  real-time-speech-translator:
+    <<: *site
+    profiles: [real-time-speech-translator]
+    working_dir: /app/projects/real-time-speech-translator
+    ports: ["8093:4321"]
+
+  vlasiuk-me:
+    <<: *site
+    profiles: [vlasiuk-me]
+    working_dir: /app/projects/vlasiuk-me
+    ports: ["8094:4321"]
+
+  tsb-enterprise:
+    <<: *site
+    profiles: [tsb-enterprise]
+    working_dir: /app/projects/tsb-enterprise
+    ports: ["8095:4321"]
+
+  olena-vlasiuk-me:
+    <<: *site
+    profiles: [olena-vlasiuk-me]
+    working_dir: /app/projects/olena-vlasiuk-me
+    ports: ["8096:4321"]
+
+  auto-body-shop:
+    <<: *site
+    profiles: [auto-body-shop]
+    working_dir: /app/projects/auto-body-shop
+    ports: ["8097:4321"]
+
+  uptarget-co:
+    <<: *site
+    profiles: [uptarget-co]
+    working_dir: /app/projects/uptarget-co
+    ports: ["8098:4321"]
+
+  roast-order:
+    <<: *site
+    profiles: [roast-order]
+    working_dir: /app/projects/roast-order
+    ports: ["8099:4321"]
+
+  quick-test:
+    <<: *site
+    profiles: [quick-test]
+    working_dir: /app/projects/quick-test
+    ports: ["8100:4321"]
+
+  college-website:
+    <<: *site
+    profiles: [college-website]
+    working_dir: /app/projects/college-website
+    ports: ["8101:4321"]

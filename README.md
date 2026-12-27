@@ -1,43 +1,34 @@
 #  Astro Platform
 
-A monorepo platform designed to manage multiple Astro-based websites, served via Docker and Nginx.
+A monorepo platform designed to manage multiple Astro-based websites, developed in Docker. Production is deployed by a separate mechanism outside this repository.
 
 ## Project Structure
 - `/projects`: Source code for each individual website.
-- `/nginx`: Nginx configuration files.
+- `/nginx`: Nginx configuration files (not used by the development setup).
 
 ---
 
-## 1. Development Mode
-Use this mode for local development with HMR (Hot Module Replacement) enabled for a specific site.
+## Development
 
-### How to run:
-Set the `SITE_NAME` environment variable to the folder name of your project (located in `/projects`):
+Only Docker is needed. Start the site you work on, or several at once, by folder name:
 
 ```bash
-
-# Example for a specific site
-export SITE_NAME=auto-body-shop
-
-docker build --target dev -t astro-dev:local .
-docker-compose up -d dev-server
+docker compose up vlasiuk-me                 # one site
+docker compose up vlasiuk-me uptarget-co     # several sites
 ```
-The site will be available at: `http://localhost:4321`
 
-## 2. Production Mode
+Each site has its own port (table below), for example `http://localhost:8094` for `vlasiuk-me`.
+Use this port, not the `4321` that Astro prints in the log: that one is inside the container.
+Edits in `projects/` are picked up without a restart.
 
-In this mode, all projects are built via `npm run build:all`. Files are copied into the Nginx container, which serves them over ports `8091–8101`.
-
-### Building and Running:
-
-````bash
-
-# 1. Build the production image (no cache ensures a fresh build)
-docker build --target prod -t astro-prod:local .
-
-# 2. Start the production containers
-docker-compose up -d nginx-prod
-````
+```bash
+docker compose up -d vlasiuk-me                      # start in the background
+docker compose logs -f vlasiuk-me                    # follow its log
+docker compose stop vlasiuk-me                       # stop one site
+docker compose --profile "*" down                    # stop and remove all sites
+docker compose run --rm vlasiuk-me npx astro build   # static build -> storage/vlasiuk-me/
+docker compose build vlasiuk-me                      # after package.json changes (image is shared by all sites)
+```
 
 | Port | Site Name         | Source Path                    |
 |------|-------------------|--------------------------------|

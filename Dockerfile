@@ -1,25 +1,7 @@
-# --- BASE ---
-FROM node:22-alpine AS base
+# Development image shared by all sites. It holds only the dependencies:
+# docker-compose.yml mounts the site sources and the build output from the host.
+FROM node:22-alpine
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci
-
-COPY . .
-
-# --- DEVELOPMENT ---
-FROM base AS dev
-ENV NODE_ENV=development
-
-# --- PROD BUILDER  ---
-FROM base AS builder
-RUN rm -rf public_html && mkdir -p public_html
-RUN npm run build:all
-
-# --- PRODUCTION (Nginx) ---
-FROM nginx:alpine AS prod
-
-COPY --from=builder /app/public_html /usr/share/nginx/html
-COPY nginx/ /etc/nginx/conf.d/
-
-EXPOSE 8091-8101

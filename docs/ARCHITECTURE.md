@@ -4,20 +4,11 @@
 
 `product-landing-stub` is a monorepo that hosts many small, independent static websites
 (landings, portfolios, demo apps). Every site is an [Astro](https://astro.build) project under
-`projects/<site>/`. All sites share **one** root `package.json` / `node_modules` and are shipped
-together in **one** Nginx Docker image, where each site is served on its own port.
+`projects/<site>/`. All sites share **one** root `package.json` / `node_modules`.
 
-```
-                    ┌─────────────────────────── Docker image (nginx:alpine) ───────────────┐
- reverse proxy /    │  :8091 owl-solution        :8097 auto-body-shop                        │
- load balancer ───► │  :8092 dynamic-ui-bridge   :8098 uptarget-co        ──┐                │
- (domain → port)    │  :8093 speech-translator   :8099 roast-order          │ /api/*         │
-                    │  :8094 vlasiuk-me          :8100 quick-test           │                │
-                    │  :8095 tsb-enterprise ─────:8101 college-website      │                │
-                    └───────────────────────────────────────────────────────┼────────────────┘
-                                                                            ▼
-                                               host.docker.internal:8000 (external backend API)
-```
+For development, `docker-compose.yml` has one service per site. Each runs the Astro dev server on the
+site's own port, so any set of sites can run at the same time. Production is deployed by a separate
+mechanism that is not part of this repository.
 
 ## Repository layout
 
@@ -31,8 +22,8 @@ together in **one** Nginx Docker image, where each site is served on its own por
 | `nginx/common_settings.inc` | gzip settings. |
 | `nginx/site_template.inc` | Caching rules and SPA-style fallback (`try_files … /index.html`). |
 | `nginx/site_api_template.inc` | `/api/` proxy to `host.docker.internal:8000`, adds the `X-Client-ID` header. |
-| `Dockerfile` | Multi-stage: `base` → `dev` (Astro dev server) / `builder` (`build:all`) → `prod` (Nginx). |
-| `docker-compose.yml` | `dev-server` (one site with HMR) and `nginx-prod` (all sites). |
+| `Dockerfile` | Development image `astro-dev:local`: Node 22 and the root dependencies, shared by all sites. |
+| `docker-compose.yml` | One dev service per site (service name = folder name); mounts `projects/` and `storage/`. |
 | `sync_gdrive_content.sh` | rclone sync of uptarget-co career pages from Google Drive on the production host. |
 
 ## Sites
@@ -96,29 +87,45 @@ The backend itself is **not** in this repository.
 ## Build & run
 
 Requires Node.js >= 22.23.4 (Astro 7). Install with `npm ci`; `package-lock.json` is committed. The Docker
-images use `node:22-alpine`, so no local Node is needed for them.
+image uses `node:22-alpine`, so no local Node is needed with it.
 
 | Mode | Command | Result |
 |------|---------|--------|
-| Dev (one site) | `SITE_NAME=<site> docker-compose up -d dev-server` (image `astro-dev:local`) or `SITE_NAME=<site> npm run dev` | Astro dev server with HMR on `:4321`. |
-| Build (one site) | `SITE_NAME=<site> npm run build` | `storage/<site>/` |
-| Build (all) | `npm run build:all` | Loops over `projects/*/` and runs `astro build` in each. |
-| Prod | `docker build --target prod -t astro-prod:local . && docker-compose up -d nginx-prod` | Nginx on ports 8091–8101. |
+| Dev (one or more sites) | `docker compose up <site> [<site> ...]` | Astro dev servers with hot reload, each on its port from the table above. |
+| Build (one site) | `docker compose run --rm <site> npx astro build` | `storage/<site>/` |
+| Dev without Docker | `SITE_NAME=<site> npm run dev` | Astro dev server on `:4321`. |
+| Build without Docker | `SITE_NAME=<site> npm run build`, or `npm run build:all` for every site | `storage/<site>/` |
+
+- Every service has a profile, so `docker compose up` without a site name starts nothing.
+- `node_modules` lives in the image. After changing `package.json`, run `docker compose build <site>`
+  and start the sites again.
+- File watching uses polling, because change events do not reach containers from Windows and macOS hosts.
+
+## Production builds
+
+Production is built by the Synapse site builder, which is not in this repository. For each site it:
+
+1. Takes the latest commit of `master` from GitHub; uncommitted or unpushed changes are not published.
+2. Installs packages if `package.json`, `package-lock.json`, `.npmrc` or its Node.js version changed.
+3. Copies git-ignored content (uptarget-co `careers`) from Google Drive. It reads `.gitignore` to find
+   such content and stops if no Drive source is configured for it.
+4. Runs `astro build --root projects/$SITE_NAME` and sends only `storage/<site>/` to the server.
+
+It uses only `package.json`, `package-lock.json`, `.npmrc`, `.gitignore`, `projects/base-astro.config.mjs`
+and `projects/<site>/`. It does not use `Dockerfile`, `docker-compose.yml`, `nginx/`, `docs/` or
+`sync_gdrive_content.sh`. A new site must also be registered in Synapse and given a port there.
 
 ## Adding a new site
 
 1. Create `projects/<site>/` with `astro.config.mjs` using `getBaseConfig('/<site>', '<url>')`.
 2. Add `src/pages/index.astro`, `src/pages/robots.txt.ts`, `src/styles/global.css`.
-3. Add a `server {}` block with the next free port in `nginx/nginx.conf`
+3. Add a service with the next free port to `docker-compose.yml` (copy an existing one).
+4. Add a `server {}` block with the same port in `nginx/nginx.conf`
    (and `set $client_id …` + `site_api_template.inc` if it needs the API).
-4. Make sure the port is in the `docker-compose.yml` range (`8091-8101` today) and in the `Dockerfile` `EXPOSE`.
 5. Update the site tables in this file and in the root `README.md`.
 
 ## Known issues / tech debt
 
-- **Build output path mismatch:** sites build to `storage/<site>`, but the Dockerfile `builder`
-  stage creates an empty `public_html/` and the `prod` stage copies `/app/public_html` into Nginx.
-  Check that the prod image actually contains the built sites.
 - auto-body-shop booking forms only simulate sending (task 004).
 - college-website: both schedule JSON files have `"id": "group-b"`.
 - uptarget-co `/welcome` is protected only on the client side (see `projects/uptarget-co/README.md`).

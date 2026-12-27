@@ -5,7 +5,8 @@ Guidance for Claude Code when working in this repository.
 ## Project
 
 Monorepo of independent static Astro sites (`projects/<site>/`) with one shared root
-`package.json`, built together and served by one Nginx container (one port per site).
+`package.json`. Docker is used for development only (one service and port per site);
+production is deployed by a separate mechanism outside this repository.
 Read `docs/ARCHITECTURE.md` before structural changes.
 
 ## Language
@@ -16,12 +17,14 @@ Read `docs/ARCHITECTURE.md` before structural changes.
 ## Commands
 
 ```bash
+docker compose up <site> [<site> ...]             # dev servers, ports in docker-compose.yml
+docker compose run --rm <site> npx astro build    # build one site -> storage/<site>/
+docker compose build <site>                       # rebuild the shared image after package.json changes
+
+# without Docker (Node >= 22.23.4)
 SITE_NAME=<site> npm run dev        # dev server for one site (http://localhost:4321)
 SITE_NAME=<site> npm run build      # build one site -> storage/<site>/
 npm run build:all                   # build every site in projects/*/
-
-docker build --target dev -t astro-dev:local . && SITE_NAME=<site> docker-compose up -d dev-server
-docker build --target prod -t astro-prod:local . && docker-compose up -d nginx-prod
 ```
 
 No lint, test or type-check scripts exist. Verify changes by building the affected site.
@@ -37,8 +40,8 @@ No lint, test or type-check scripts exist. Verify changes by building the affect
 - Every site keeps `src/pages/robots.txt.ts` and the sitemap integration.
 - Backend calls use relative `/api/...` URLs; Nginx (prod) and the Vite proxy (dev) forward them
   with an `X-Client-ID` header. The backend is not in this repo.
-- Adding a site requires: a new folder, an Nginx `server {}` block with the next port,
-  the port in `docker-compose.yml` / `Dockerfile`, and updated tables in `docs/ARCHITECTURE.md` and `README.md`.
+- Adding a site requires: a new folder, a service with the next port in `docker-compose.yml`,
+  an Nginx `server {}` block with the same port, and updated tables in `docs/ARCHITECTURE.md` and `README.md`.
 - `projects/uptarget-co/src/content/careers/` is git-ignored and synced from Google Drive – do not commit it.
 
 ## Tasks
