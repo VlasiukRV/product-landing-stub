@@ -72,15 +72,16 @@ const ogImageURL = new URL(image, Astro.site);
 
 <script>
 
-    const modalRoot = document.getElementById('modal-root');
+    // View Transitions replace the body, so the element must be looked up on every call.
+    const getModalRoot = () => document.getElementById('modal-root');
 
     window.addEventListener('open-contact', () => {
-        modalRoot?.classList.remove('hidden');
+        getModalRoot()?.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
     });
 
     window.addEventListener('close-contact', () => {
-        modalRoot?.classList.add('hidden');
+        getModalRoot()?.classList.add('hidden');
         document.body.style.overflow = '';
     });
 
