@@ -82,7 +82,7 @@ const generateSmartQuiz = () => {
             id: index + 1,
             type: "single",
             text: "Identify the state by its shape:",
-            image: `/img/test/states/USA_${fileNamePart}_location_map.svg`,
+            image: `/img/test/states/USA_${fileNamePart}_location_map.webp`,
             answers: finalAnswers,
             correct: correctId
         };

@@ -6,7 +6,7 @@
       "id": 1,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_France_location_map.svg",
+      "image": "/img/test/europe/Europe_France_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -27,7 +27,7 @@
       "id": 2,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Germany_location_map.svg",
+      "image": "/img/test/europe/Europe_Germany_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -48,7 +48,7 @@
       "id": 3,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Italy_location_map.svg",
+      "image": "/img/test/europe/Europe_Italy_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -69,7 +69,7 @@
       "id": 4,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Spain_location_map.svg",
+      "image": "/img/test/europe/Europe_Spain_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -90,7 +90,7 @@
       "id": 5,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_United_Kingdom_location_map.svg",
+      "image": "/img/test/europe/Europe_United_Kingdom_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -111,7 +111,7 @@
       "id": 6,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Ukraine_location_map.svg",
+      "image": "/img/test/europe/Europe_Ukraine_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -132,7 +132,7 @@
       "id": 7,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Poland_location_map.svg",
+      "image": "/img/test/europe/Europe_Poland_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -153,7 +153,7 @@
       "id": 8,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Norway_location_map.svg",
+      "image": "/img/test/europe/Europe_Norway_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -174,7 +174,7 @@
       "id": 9,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Sweden_location_map.svg",
+      "image": "/img/test/europe/Europe_Sweden_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -195,7 +195,7 @@
       "id": 10,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Finland_location_map.svg",
+      "image": "/img/test/europe/Europe_Finland_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -216,7 +216,7 @@
       "id": 11,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Austria_location_map.svg",
+      "image": "/img/test/europe/Europe_Austria_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -237,7 +237,7 @@
       "id": 12,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Switzerland_location_map.svg",
+      "image": "/img/test/europe/Europe_Switzerland_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -258,7 +258,7 @@
       "id": 13,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Portugal_location_map.svg",
+      "image": "/img/test/europe/Europe_Portugal_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -279,7 +279,7 @@
       "id": 14,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Greece_location_map.svg",
+      "image": "/img/test/europe/Europe_Greece_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -300,7 +300,7 @@
       "id": 15,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Belgium_location_map.svg",
+      "image": "/img/test/europe/Europe_Belgium_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -321,7 +321,7 @@
       "id": 16,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Netherlands_location_map.svg",
+      "image": "/img/test/europe/Europe_Netherlands_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -342,7 +342,7 @@
       "id": 17,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Czech_Republic_location_map.svg",
+      "image": "/img/test/europe/Europe_Czech_Republic_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -363,7 +363,7 @@
       "id": 18,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Slovakia_location_map.svg",
+      "image": "/img/test/europe/Europe_Slovakia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -384,7 +384,7 @@
       "id": 19,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Hungary_location_map.svg",
+      "image": "/img/test/europe/Europe_Hungary_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -405,7 +405,7 @@
       "id": 20,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Romania_location_map.svg",
+      "image": "/img/test/europe/Europe_Romania_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -426,7 +426,7 @@
       "id": 21,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Bulgaria_location_map.svg",
+      "image": "/img/test/europe/Europe_Bulgaria_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -447,7 +447,7 @@
       "id": 22,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Serbia_location_map.svg",
+      "image": "/img/test/europe/Europe_Serbia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -468,7 +468,7 @@
       "id": 23,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Croatia_location_map.svg",
+      "image": "/img/test/europe/Europe_Croatia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -489,7 +489,7 @@
       "id": 24,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Ireland_location_map.svg",
+      "image": "/img/test/europe/Europe_Ireland_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -510,7 +510,7 @@
       "id": 25,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Denmark_location_map.svg",
+      "image": "/img/test/europe/Europe_Denmark_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -531,7 +531,7 @@
       "id": 26,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Belarus_location_map.svg",
+      "image": "/img/test/europe/Europe_Belarus_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -552,7 +552,7 @@
       "id": 27,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Lithuania_location_map.svg",
+      "image": "/img/test/europe/Europe_Lithuania_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -573,7 +573,7 @@
       "id": 28,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Latvia_location_map.svg",
+      "image": "/img/test/europe/Europe_Latvia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -594,7 +594,7 @@
       "id": 29,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Estonia_location_map.svg",
+      "image": "/img/test/europe/Europe_Estonia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -615,7 +615,7 @@
       "id": 30,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Slovenia_location_map.svg",
+      "image": "/img/test/europe/Europe_Slovenia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -636,7 +636,7 @@
       "id": 31,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Bosnia_and_Herzegovina_location_map.svg",
+      "image": "/img/test/europe/Europe_Bosnia_and_Herzegovina_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -657,7 +657,7 @@
       "id": 32,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Albania_location_map.svg",
+      "image": "/img/test/europe/Europe_Albania_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -678,7 +678,7 @@
       "id": 33,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_North_Macedonia_location_map.svg",
+      "image": "/img/test/europe/Europe_North_Macedonia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -699,7 +699,7 @@
       "id": 34,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Moldova_location_map.svg",
+      "image": "/img/test/europe/Europe_Moldova_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -720,7 +720,7 @@
       "id": 35,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Iceland_location_map.svg",
+      "image": "/img/test/europe/Europe_Iceland_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -741,7 +741,7 @@
       "id": 36,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Montenegro_location_map.svg",
+      "image": "/img/test/europe/Europe_Montenegro_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -762,7 +762,7 @@
       "id": 37,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Luxembourg_location_map.svg",
+      "image": "/img/test/europe/Europe_Luxembourg_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -783,7 +783,7 @@
       "id": 38,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Andorra_location_map.svg",
+      "image": "/img/test/europe/Europe_Andorra_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -804,7 +804,7 @@
       "id": 39,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Malta_location_map.svg",
+      "image": "/img/test/europe/Europe_Malta_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -825,7 +825,7 @@
       "id": 40,
       "type": "single",
       "text": "Identify the European country by its shape:",
-      "image": "/img/test/europe/Europe_Monaco_location_map.svg",
+      "image": "/img/test/europe/Europe_Monaco_location_map.webp",
       "answers": [
         {
           "id": "a",

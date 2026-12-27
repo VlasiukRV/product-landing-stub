@@ -65,7 +65,7 @@ const generateEuropeQuiz = () => {
             id: index + 1,
             type: "single",
             text: "Identify the European country by its shape:",
-            image: `/img/test/europe/Europe_${fileNamePart}_location_map.svg`,
+            image: `/img/test/europe/Europe_${fileNamePart}_location_map.webp`,
             answers: finalAnswers,
             correct: correctId
         };

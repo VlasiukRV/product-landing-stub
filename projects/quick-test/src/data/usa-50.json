@@ -6,7 +6,7 @@
       "id": 1,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Alabama_location_map.svg",
+      "image": "/img/test/states/USA_Alabama_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -27,7 +27,7 @@
       "id": 2,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Alaska_location_map.svg",
+      "image": "/img/test/states/USA_Alaska_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -48,7 +48,7 @@
       "id": 3,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Arizona_location_map.svg",
+      "image": "/img/test/states/USA_Arizona_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -69,7 +69,7 @@
       "id": 4,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Arkansas_location_map.svg",
+      "image": "/img/test/states/USA_Arkansas_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -90,7 +90,7 @@
       "id": 5,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_California_location_map.svg",
+      "image": "/img/test/states/USA_California_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -111,7 +111,7 @@
       "id": 6,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Colorado_location_map.svg",
+      "image": "/img/test/states/USA_Colorado_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -132,7 +132,7 @@
       "id": 7,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Connecticut_location_map.svg",
+      "image": "/img/test/states/USA_Connecticut_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -153,7 +153,7 @@
       "id": 8,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Delaware_location_map.svg",
+      "image": "/img/test/states/USA_Delaware_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -174,7 +174,7 @@
       "id": 9,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Florida_location_map.svg",
+      "image": "/img/test/states/USA_Florida_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -195,7 +195,7 @@
       "id": 10,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Georgia_location_map.svg",
+      "image": "/img/test/states/USA_Georgia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -216,7 +216,7 @@
       "id": 11,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Hawaii_location_map.svg",
+      "image": "/img/test/states/USA_Hawaii_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -237,7 +237,7 @@
       "id": 12,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Idaho_location_map.svg",
+      "image": "/img/test/states/USA_Idaho_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -258,7 +258,7 @@
       "id": 13,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Illinois_location_map.svg",
+      "image": "/img/test/states/USA_Illinois_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -279,7 +279,7 @@
       "id": 14,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Indiana_location_map.svg",
+      "image": "/img/test/states/USA_Indiana_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -300,7 +300,7 @@
       "id": 15,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Iowa_location_map.svg",
+      "image": "/img/test/states/USA_Iowa_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -321,7 +321,7 @@
       "id": 16,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Kansas_location_map.svg",
+      "image": "/img/test/states/USA_Kansas_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -342,7 +342,7 @@
       "id": 17,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Kentucky_location_map.svg",
+      "image": "/img/test/states/USA_Kentucky_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -363,7 +363,7 @@
       "id": 18,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Louisiana_location_map.svg",
+      "image": "/img/test/states/USA_Louisiana_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -384,7 +384,7 @@
       "id": 19,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Maine_location_map.svg",
+      "image": "/img/test/states/USA_Maine_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -405,7 +405,7 @@
       "id": 20,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Maryland_location_map.svg",
+      "image": "/img/test/states/USA_Maryland_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -426,7 +426,7 @@
       "id": 21,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Massachusetts_location_map.svg",
+      "image": "/img/test/states/USA_Massachusetts_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -447,7 +447,7 @@
       "id": 22,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Michigan_location_map.svg",
+      "image": "/img/test/states/USA_Michigan_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -468,7 +468,7 @@
       "id": 23,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Minnesota_location_map.svg",
+      "image": "/img/test/states/USA_Minnesota_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -489,7 +489,7 @@
       "id": 24,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Mississippi_location_map.svg",
+      "image": "/img/test/states/USA_Mississippi_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -510,7 +510,7 @@
       "id": 25,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Missouri_location_map.svg",
+      "image": "/img/test/states/USA_Missouri_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -531,7 +531,7 @@
       "id": 26,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Montana_location_map.svg",
+      "image": "/img/test/states/USA_Montana_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -552,7 +552,7 @@
       "id": 27,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Nebraska_location_map.svg",
+      "image": "/img/test/states/USA_Nebraska_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -573,7 +573,7 @@
       "id": 28,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Nevada_location_map.svg",
+      "image": "/img/test/states/USA_Nevada_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -594,7 +594,7 @@
       "id": 29,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_New_Hampshire_location_map.svg",
+      "image": "/img/test/states/USA_New_Hampshire_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -615,7 +615,7 @@
       "id": 30,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_New_Jersey_location_map.svg",
+      "image": "/img/test/states/USA_New_Jersey_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -636,7 +636,7 @@
       "id": 31,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_New_Mexico_location_map.svg",
+      "image": "/img/test/states/USA_New_Mexico_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -657,7 +657,7 @@
       "id": 32,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_New_York_location_map.svg",
+      "image": "/img/test/states/USA_New_York_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -678,7 +678,7 @@
       "id": 33,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_North_Carolina_location_map.svg",
+      "image": "/img/test/states/USA_North_Carolina_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -699,7 +699,7 @@
       "id": 34,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_North_Dakota_location_map.svg",
+      "image": "/img/test/states/USA_North_Dakota_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -720,7 +720,7 @@
       "id": 35,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Ohio_location_map.svg",
+      "image": "/img/test/states/USA_Ohio_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -741,7 +741,7 @@
       "id": 36,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Oklahoma_location_map.svg",
+      "image": "/img/test/states/USA_Oklahoma_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -762,7 +762,7 @@
       "id": 37,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Oregon_location_map.svg",
+      "image": "/img/test/states/USA_Oregon_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -783,7 +783,7 @@
       "id": 38,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Pennsylvania_location_map.svg",
+      "image": "/img/test/states/USA_Pennsylvania_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -804,7 +804,7 @@
       "id": 39,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Rhode_Island_location_map.svg",
+      "image": "/img/test/states/USA_Rhode_Island_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -825,7 +825,7 @@
       "id": 40,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_South_Carolina_location_map.svg",
+      "image": "/img/test/states/USA_South_Carolina_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -846,7 +846,7 @@
       "id": 41,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_South_Dakota_location_map.svg",
+      "image": "/img/test/states/USA_South_Dakota_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -867,7 +867,7 @@
       "id": 42,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Tennessee_location_map.svg",
+      "image": "/img/test/states/USA_Tennessee_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -888,7 +888,7 @@
       "id": 43,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Texas_location_map.svg",
+      "image": "/img/test/states/USA_Texas_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -909,7 +909,7 @@
       "id": 44,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Utah_location_map.svg",
+      "image": "/img/test/states/USA_Utah_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -930,7 +930,7 @@
       "id": 45,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Vermont_location_map.svg",
+      "image": "/img/test/states/USA_Vermont_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -951,7 +951,7 @@
       "id": 46,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Virginia_location_map.svg",
+      "image": "/img/test/states/USA_Virginia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -972,7 +972,7 @@
       "id": 47,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Washington_location_map.svg",
+      "image": "/img/test/states/USA_Washington_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -993,7 +993,7 @@
       "id": 48,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_West_Virginia_location_map.svg",
+      "image": "/img/test/states/USA_West_Virginia_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -1014,7 +1014,7 @@
       "id": 49,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Wisconsin_location_map.svg",
+      "image": "/img/test/states/USA_Wisconsin_location_map.webp",
       "answers": [
         {
           "id": "a",
@@ -1035,7 +1035,7 @@
       "id": 50,
       "type": "single",
       "text": "Identify the state by its shape:",
-      "image": "/img/test/states/USA_Wyoming_location_map.svg",
+      "image": "/img/test/states/USA_Wyoming_location_map.webp",
       "answers": [
         {
           "id": "a",

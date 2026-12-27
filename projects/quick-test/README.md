@@ -48,7 +48,7 @@ All logic runs in the browser; results are not saved or sent anywhere.
 
 - `type: "single"` – choose one of `answers`; `correct` is the answer `id`.
 - `type: "input"` – free text; `correct` is the expected value.
-- Optional `image` – path in `public/`, e.g. `/img/test/states/…svg`.
+- Optional `image` – path in `public/`, e.g. `/img/test/states/….webp`.
 
 **Adding a quiz:** put a new JSON file into `src/data/`. No code changes needed.
 
@@ -61,4 +61,5 @@ All logic runs in the browser; results are not saved or sent anywhere.
 node src/generate_usa_state_quiz.js > src/data/usa-50.json
 ```
 
-Map images: `public/img/test/states/`, `public/img/test/europe/`.
+Map images: `public/img/test/states/`, `public/img/test/europe/` – WebP, up to 800 px on the long side
+converted from Wikimedia SVG maps (`magick -background none map.svg -resize "800x800>" -quality 85 map.webp`).
