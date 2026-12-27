@@ -23,7 +23,7 @@ together in **one** Nginx Docker image, where each site is served on its own por
 
 | Path | Purpose |
 |------|---------|
-| `package.json` | Single dependency set for all sites (Astro 6, Vue 3, Tailwind 4, nanostores, swiper) and the `build:all` / `dev` / `build` scripts. |
+| `package.json` | Single dependency set for all sites (Astro 7, Vue 3, Tailwind 4, nanostores, swiper) and the `build:all` / `dev` / `build` scripts. |
 | `.npmrc` | `hoist=true`, `auto-install-peers=true` – sites resolve packages from the root `node_modules`. |
 | `projects/base-astro.config.mjs` | `getBaseConfig(projectDir, siteUrl)` – shared Astro config (static output, Vue, sitemap, Tailwind via Vite, sharp images, shared caches). |
 | `projects/<site>/` | One Astro site: `astro.config.mjs`, `src/`, `public/`. No per-site `package.json`. |
@@ -95,6 +95,9 @@ The backend itself is **not** in this repository.
 
 ## Build & run
 
+Requires Node.js >= 22.23.4 (Astro 7). Install with `npm ci`; `package-lock.json` is committed. The Docker
+images use `node:22-alpine`, so no local Node is needed for them.
+
 | Mode | Command | Result |
 |------|---------|--------|
 | Dev (one site) | `SITE_NAME=<site> docker-compose up -d dev-server` (image `astro-dev:local`) or `SITE_NAME=<site> npm run dev` | Astro dev server with HMR on `:4321`. |
@@ -122,5 +125,3 @@ The backend itself is **not** in this repository.
 - Leftovers not used by the build: `projects/owl-solution/owl-solution-engine/`, `projects/vlasiuk-me/css/`.
 - Four sites duplicate the base config instead of calling `getBaseConfig`.
 - No linting, formatting, type-checking or tests are configured.
-- `npm install` fails with `ERESOLVE`: `@astrojs/node@9` wants `astro@^5`, the root has `astro@^6`.
-  `@astrojs/node` is not used by any site (all are static). Works with `--legacy-peer-deps`.

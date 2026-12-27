@@ -10,6 +10,8 @@ export function getBaseConfig(projectDir, siteUrl) {
         srcDir: './src',
         outDir: `../../storage${projectDir}`,
         output: 'static',
+        // Astro 7 defaults to 'jsx', which drops spaces between inline elements on separate lines.
+        compressHTML: true,
         integrations: [
             vue(),
             sitemap(),

@@ -13,6 +13,8 @@ export default defineConfig({
     outDir: '../../storage'+project_dir,
 
     output: 'static', //'static' 'hybrid' оставит работающими API-эндпоинты
+    // Astro 7 defaults to 'jsx', which drops spaces between inline elements on separate lines.
+    compressHTML: true,
     integrations: [
         vue(),
         sitemap(),
