@@ -60,22 +60,18 @@ const title = `Testimonials`
 </section>
 
 <script>
-    import Swiper from 'swiper';
-    import { Navigation, Pagination } from 'swiper/modules';
+    // Runs after every View Transitions navigation. Swiper is loaded only when the section is near the screen.
+    document.addEventListener('astro:page-load', () => {
+        const el = document.querySelector<HTMLElement>('.mySwiper');
+        if (!el) return;
 
-    // Инициализация
-    const swiper = new Swiper(".mySwiper", {
-        modules: [Navigation, Pagination], // Обязательно подключаем модули
-        loop: true,
-        spaceBetween: 30,
-        navigation: {
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
-        },
-        pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-        }
+        const observer = new IntersectionObserver(async (entries) => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            const { initSwiper } = await import('../scripts/testimonials-swiper');
+            initSwiper(el);
+        }, { rootMargin: '600px' });
+        observer.observe(el);
     });
 </script>
 

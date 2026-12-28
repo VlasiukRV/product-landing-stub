@@ -3,7 +3,7 @@
     <div class="relative w-full max-w-[500px] bg-white p-8 md:p-[58px_90px] shadow-2xl animate-in fade-in zoom-in duration-300">
 
       <button @click="closeModal" class="absolute top-0 right-0 w-[72px] h-[72px] flex items-center justify-center opacity-40 hover:opacity-100 transition-opacity">
-        <img src="https://cdn.prod.website-files.com/65a13d5213646f4a614e2266/65d3a5296011d3835f9f3c74_Close.svg" class="w-6 h-6" alt="Close">
+        <img src="https://cdn.prod.website-files.com/65a13d5213646f4a614e2266/65d3a5296011d3835f9f3c74_Close.svg" class="w-6 h-6" alt="Close" loading="lazy">
       </button>
 
       <div class="font-unbounded text-[28px] leading-[38px] text-black mb-3">

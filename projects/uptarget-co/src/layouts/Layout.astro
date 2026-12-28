@@ -68,6 +68,7 @@ const ogImageURL = new URL(image, Astro.site);
     <slot/>
 </main>
 
+<!-- Use client:visible for the modal: it then loads Vue and the form only when the modal is opened. -->
 <div id="modal-root" class="hidden">
     <slot name="modal_form"/>
 </div>

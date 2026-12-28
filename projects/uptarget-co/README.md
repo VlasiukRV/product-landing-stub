@@ -37,6 +37,8 @@ Forms need the backend at `BACKEND_URL`, by default `http://host.docker.internal
 - Hero photo: `Cover-Hero.webp` plus `-800`, `-1200` and `-1600` versions; recreate all of them when the photo changes.
 - Video: `VideoSection.astro` shows `Video-Cover.webp` and loads the YouTube player on click. To change the video,
   update `videoId` and replace the cover image.
+- Loaded on demand: the contact modal (`client:visible`, so Vue and the form schema load when it is opened) and
+  the testimonials carousel (`src/scripts/testimonials-swiper.ts`, loaded when the section is near the screen).
 - **Vacancies** – content collection `careers` from `src/content/careers/**/*.md`
   (files starting with `_` are skipped). Schema: `title`, `isHot` (default false), `publish` (default false).
   Only `publish: true` vacancies are built.
