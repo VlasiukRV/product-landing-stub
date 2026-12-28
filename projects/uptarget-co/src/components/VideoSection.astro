@@ -2,21 +2,26 @@
 // src/components/VideoSection.astro
 const content = `Uptarget helps you find the right people who hold themselves accountable and adapt to the needs and requirements of your project development.
                     From the initial idea to its implementation, we help you at every step and bring in persistent, highly adaptable people to work on the task.`
-const video_link = `https://www.youtube.com/embed/8qnjoRv8Lr8?enablejsapi=1&rel=0&controls=1`
+const videoId = '8qnjoRv8Lr8'
 ---
 <section class="video-section py-0 bg-white">
     <div class="max-w-7xl mx-auto px-6">
         <div class="video-container relative overflow-hidden ">
 
             <div class="relative w-full pt-[56.25%]">
-                <iframe
-                        class="absolute inset-0 w-full h-full"
-                        src={video_link}
-                        title="Uptarget Birthday"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                </iframe>
+                <!-- The YouTube player loads about 1 MB of scripts, so it replaces this cover only after a click. -->
+                <a
+                        class="video-cover group absolute inset-0 w-full h-full"
+                        href={`https://www.youtube.com/watch?v=${videoId}`}
+                        data-video-id={videoId}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Play the Uptarget video">
+                    <img src="/img/Video-Cover.webp" alt="" width="1280" height="720" loading="lazy" class="w-full h-full object-cover"/>
+                    <span class="absolute left-1/2 top-3/4 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-14 h-14 md:w-20 md:h-20 rounded-full bg-yellow text-black transition-transform group-hover:scale-110">
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 md:w-10 md:h-10" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                </a>
             </div>
 
             <div class="video-msg p-8 md:p-12 bg-black w-[826px]w-full md:w-[826px]">
@@ -26,3 +31,22 @@ const video_link = `https://www.youtube.com/embed/8qnjoRv8Lr8?enablejsapi=1&rel=
         </div>
     </div>
 </section>
+
+<script>
+    // Listens on document because View Transitions replace the body.
+    document.addEventListener('click', (e) => {
+        const cover = (e.target as Element).closest<HTMLAnchorElement>('.video-cover');
+        if (!cover || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+
+        const iframe = document.createElement('iframe');
+        iframe.className = 'absolute inset-0 w-full h-full';
+        iframe.src = `https://www.youtube.com/embed/${cover.dataset.videoId}?autoplay=1&rel=0`;
+        iframe.title = 'Uptarget video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        cover.replaceWith(iframe);
+        iframe.focus();
+    });
+</script>

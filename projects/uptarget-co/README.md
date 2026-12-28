@@ -33,6 +33,10 @@ Forms need the backend at `BACKEND_URL`, by default `http://host.docker.internal
 ## Data
 
 - `src/data/*.json` – benefits, culture, people, perks, team, testimonials.
+- Client portraits (`public/img/clients/*-Person.webp`): 680 px wide, transparent background, shown at 340 px.
+- Hero photo: `Cover-Hero.webp` plus `-800`, `-1200` and `-1600` versions; recreate all of them when the photo changes.
+- Video: `VideoSection.astro` shows `Video-Cover.webp` and loads the YouTube player on click. To change the video,
+  update `videoId` and replace the cover image.
 - **Vacancies** – content collection `careers` from `src/content/careers/**/*.md`
   (files starting with `_` are skipped). Schema: `title`, `isHot` (default false), `publish` (default false).
   Only `publish: true` vacancies are built.

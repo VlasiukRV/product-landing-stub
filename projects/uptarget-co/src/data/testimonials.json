@@ -4,7 +4,7 @@
     "name": "Dr. Sarah Daccarett MD",
     "position": "Founder & CEO of Inner Balance",
     "logo": "/img/clients/IB-Logo.svg",
-    "person_photo": "/img/clients/IB-Person.png",
+    "person_photo": "/img/clients/IB-Person.webp",
     "link": "https://www.innerbalance.com/"
   },
   {
@@ -12,7 +12,7 @@
     "name": "Ami Goren",
     "position": "Founder and CEO of StrategiClear",
     "logo": "/img/clients/SC-Logo.svg",
-    "person_photo": "/img/clients/SC-Person.png",
+    "person_photo": "/img/clients/SC-Person.webp",
     "link": "https://www.strategiclear.com/"
   },
   {
@@ -20,7 +20,7 @@
     "name": "Danny Weissberg",
     "position": "Co-Founder & CEO at Voiceitt",
     "logo": "/img/clients/Voiceitt-Logo.svg",
-    "person_photo": "/img/clients/Voiceitt-Person.png",
+    "person_photo": "/img/clients/Voiceitt-Person.webp",
     "link": "https://www.voiceitt.com/"
   },
   {
@@ -28,7 +28,7 @@
     "name": "Guy Levy",
     "position": "CTO of SmarTrike",
     "logo": "/img/clients/ST-Logo.svg",
-    "person_photo": "/img/clients/ST-Person.png",
+    "person_photo": "/img/clients/ST-Person.webp",
     "link": "https://smartrike.com/"
   },
   {
@@ -36,7 +36,7 @@
     "name": "Sharon Dagan",
     "position": "Entrepreneur | Investor",
     "logo": "/img/clients/Sharon-Logo.svg",
-    "person_photo": "/img/clients/Sharon-Person.png",
+    "person_photo": "/img/clients/Sharon-Person.webp",
     "link": "#"
   }
 ]

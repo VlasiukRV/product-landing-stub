@@ -6,6 +6,15 @@ const content = `We are a technology consultancy and software <br>
                 development company that provides top-notch <br>
                 engineers, helping your product to grow.`
 
+// The photo covers its box (50-60vh high, 750px on desktop), so on tall screens its width follows the height.
+const coverSizes = '(min-width: 1280px) max(50vw, 917px), (min-width: 768px) max(100vw, 74vh), max(100vw, 62vh)'
+const coverSrcset = [
+    '/img/Cover-Hero-800.webp 800w',
+    '/img/Cover-Hero-1200.webp 1200w',
+    '/img/Cover-Hero-1600.webp 1600w',
+    '/img/Cover-Hero.webp 1994w',
+].join(', ')
+
 ---
 <section class="hero-container relative w-full min-h-screen lg:min-h-[800px] xl:h-[900px] overflow-hidden bg-white xl:block flex flex-col">
 
@@ -17,7 +26,7 @@ const content = `We are a technology consultancy and software <br>
                     pb-10 xl:pb-[30px]
                     xl:pr-[105px] 2xl:pr-[200px]
                     z-[6] overflow-hidden">
-            <img src="/img/Cover-Hero.webp" alt="Hero Cover" class="absolute inset-0 w-full h-full object-cover z-0" />
+            <img src="/img/Cover-Hero.webp" srcset={coverSrcset} sizes={coverSizes} width="1994" height="1632" fetchpriority="high" alt="Hero Cover" class="absolute inset-0 w-full h-full object-cover z-0" />
 
             <a href="/team" class="button-l-outline relative border-2 border-white text-white px-6 py-4 xl:px-8 xl:py-6 rounded-full uppercase font-bold hover:bg-white hover:text-black transition-all z-10">
                 meet the team
