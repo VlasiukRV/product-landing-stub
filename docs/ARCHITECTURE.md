@@ -23,7 +23,7 @@ mechanism that is not part of this repository.
 | `nginx/site_template.inc` | Caching rules and SPA-style fallback (`try_files … /index.html`). |
 | `nginx/site_api_template.inc` | `/api/` proxy to `host.docker.internal:8000`, adds the `X-Client-ID` header. |
 | `Dockerfile` | Development image `astro-dev:local`: Node 22 and the root dependencies, shared by all sites. |
-| `docker-compose.yml` | One dev service per site (service name = folder name); mounts `projects/` and `storage/`. |
+| `docker-compose.yml` | One dev service per site (service name = folder name); mounts the repository, with `node_modules` from the image. |
 | `sync_gdrive_content.sh` | rclone sync of uptarget-co career pages from Google Drive on the production host. |
 
 ## Sites
@@ -98,7 +98,7 @@ image uses `node:22-alpine`, so no local Node is needed with it.
 
 - Every service has a profile, so `docker compose up` without a site name starts nothing.
 - `node_modules` lives in the image. After changing `package.json`, run `docker compose build <site>`
-  and start the sites again.
+  and start the sites with `docker compose up -V <site>`, which refreshes the `node_modules` volume.
 - File watching uses polling, because change events do not reach containers from Windows and macOS hosts.
 
 ## Production builds

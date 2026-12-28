@@ -19,7 +19,7 @@ Read `docs/ARCHITECTURE.md` before structural changes.
 ```bash
 docker compose up <site> [<site> ...]             # dev servers, ports in docker-compose.yml
 docker compose run --rm <site> npx astro build    # build one site -> storage/<site>/
-docker compose build <site>                       # rebuild the shared image after package.json changes
+docker compose build <site>                       # after package.json changes; then `up -V` to refresh node_modules
 
 # without Docker (Node >= 22.23.4)
 SITE_NAME=<site> npm run dev        # dev server for one site (http://localhost:4321)

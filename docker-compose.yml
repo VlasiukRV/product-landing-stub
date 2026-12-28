@@ -17,8 +17,10 @@ x-site: &site
     CHOKIDAR_INTERVAL: "500"
     ASTRO_TELEMETRY_DISABLED: "1"
   volumes:
-    - ./projects:/app/projects
-    - ./storage:/app/storage
+    # One mount for the whole repo: Astro moves files from projects/ to storage/, which fails across mounts.
+    - .:/app
+    # Keep the packages from the image. After rebuilding it, start with `up -V` to refresh this volume.
+    - /app/node_modules
   extra_hosts:
     - "host.docker.internal:host-gateway"
 

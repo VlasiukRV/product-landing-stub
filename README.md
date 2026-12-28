@@ -27,7 +27,9 @@ docker compose logs -f vlasiuk-me                    # follow its log
 docker compose stop vlasiuk-me                       # stop one site
 docker compose --profile "*" down                    # stop and remove all sites
 docker compose run --rm vlasiuk-me npx astro build   # static build -> storage/vlasiuk-me/
-docker compose build vlasiuk-me                      # after package.json changes (image is shared by all sites)
+
+# after package.json changes (the image is shared by all sites)
+docker compose build vlasiuk-me && docker compose up -V vlasiuk-me
 ```
 
 ### Backend for forms
