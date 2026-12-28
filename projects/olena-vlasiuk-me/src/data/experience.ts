@@ -12,7 +12,7 @@ export interface ExperienceItem {
 export const experiences: ExperienceItem[] = [
     {
         period: "2020 — Present",
-        company: "Targeted Solutions for Business Corp",
+        company: "Targeted Solutions for Business LLC",
         role: "CEO",
         location: "WY, USA",
         link: "https://tsb-enterprise.com/",

@@ -13,7 +13,7 @@ export interface EducationItem {
 export const educationData: EducationItem[] = [
     {
         period: "2006 — 2009",
-        institution: "Cherkassy State Technological University",
+        institution: "Cherkasy State Technological University",
         location: "Cherkasy, Ukraine",
         specialty: "Computer systems and components",
         degree: "PhD in Computer Science",
@@ -25,7 +25,7 @@ export const educationData: EducationItem[] = [
     },
     {
         period: "2001 — 2006",
-        institution: "Cherkassy State Technological University",
+        institution: "Cherkasy State Technological University",
         institution_department: "Department of Information technologies and systems ",
         location: "Cherkasy, Ukraine",
         specialty: "Computer systems and networks",
