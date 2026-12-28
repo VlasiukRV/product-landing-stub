@@ -30,6 +30,16 @@ docker compose run --rm vlasiuk-me npx astro build   # static build -> storage/v
 docker compose build vlasiuk-me                      # after package.json changes (image is shared by all sites)
 ```
 
+### Backend for forms
+
+The forms of `tsb-enterprise` and `uptarget-co` send `/api` requests to `http://host.docker.internal:8000`,
+which is port 8000 on your computer. To use another address, create `.env` in the repository root and run
+`docker compose up` again:
+
+```bash
+BACKEND_URL=http://host.docker.internal:8010
+```
+
 | Port | Site Name         | Source Path                    |
 |------|-------------------|--------------------------------|
 | 8091 | Owl Solution      | /owl-solution                  |

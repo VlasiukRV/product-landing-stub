@@ -15,7 +15,7 @@ SITE_NAME=uptarget-co npm run dev     # from the repo root
 SITE_NAME=uptarget-co npm run build   # -> storage/uptarget-co/
 ```
 
-Forms need the backend on `http://host.docker.internal:8000` (in dev the Vite proxy adds
+Forms need the backend at `BACKEND_URL`, by default `http://host.docker.internal:8000` (in dev the Vite proxy adds
 `X-Client-ID: client_uptarget_co`; in prod Nginx does it).
 
 ## Pages

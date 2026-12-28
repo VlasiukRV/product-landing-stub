@@ -15,7 +15,7 @@ SITE_NAME=tsb-enterprise npm run dev     # from the repo root
 SITE_NAME=tsb-enterprise npm run build   # -> storage/tsb-enterprise/
 ```
 
-The contact form needs the backend on `http://host.docker.internal:8000` (in dev the Vite proxy adds
+The contact form needs the backend at `BACKEND_URL`, by default `http://host.docker.internal:8000` (in dev the Vite proxy adds
 `X-Client-ID: client_tsb`; in prod Nginx does it).
 
 ## Pages

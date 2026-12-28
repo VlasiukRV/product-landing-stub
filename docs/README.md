@@ -16,7 +16,7 @@ Project documentation for the `product-landing-stub` Astro monorepo.
 - Vue 3 islands, Tailwind CSS 4, nanostores.
 - Development: `docker compose up <site> [<site> ...]`, one port per site (8091–8101).
 - Production is deployed by a separate mechanism outside this repository.
-- Dynamic forms call `/api/*`, which is proxied to an external backend on `host.docker.internal:8000`.
+- Dynamic forms call `/api/*`, which is proxied to an external backend (in development `BACKEND_URL`, by default `http://host.docker.internal:8000`).
 
 ## Keeping docs up to date
 

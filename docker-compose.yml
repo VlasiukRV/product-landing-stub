@@ -10,6 +10,8 @@ x-site: &site
   build: .
   command: npx astro dev --host 0.0.0.0
   environment:
+    # Backend for /api requests; override it in the root .env file.
+    BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8000}
     # File change events do not reach the container from Windows and macOS hosts.
     CHOKIDAR_USEPOLLING: "true"
     CHOKIDAR_INTERVAL: "500"

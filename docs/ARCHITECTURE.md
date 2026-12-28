@@ -68,7 +68,7 @@ projects/<site>/
 ## Configuration
 
 `projects/base-astro.config.mjs` is the shared default. Sites that need more spread it and
-override fields (e.g. `tsb-enterprise` and `uptarget-co` add a Vite dev proxy for `/api`).
+override fields. `tsb-enterprise` and `uptarget-co` also pass `apiClientId` to get the dev proxy for `/api`.
 `owl-solution`, `dynamic-ui-bridge`, `quick-test` and `roast-order` still have a full
 copy-pasted config instead of `getBaseConfig` – functionally the same.
 
@@ -80,7 +80,8 @@ Sites with dynamic forms call relative `/api/...` URLs (e.g. `/api/v1/synapse/sc
 
 - **Production:** Nginx `site_api_template.inc` proxies `/api/` to `host.docker.internal:8000`
   and sets `X-Client-ID` from the server block (`$client_id`) so one backend serves many tenants.
-- **Development:** the same is done by the Vite `server.proxy` in the site's `astro.config.mjs`.
+- **Development:** the Vite dev proxy does the same. `getBaseConfig` adds it when a site passes
+  `{ apiClientId: '<client id>' }`. The target is `BACKEND_URL`, by default `http://host.docker.internal:8000`.
 
 The backend itself is **not** in this repository.
 
