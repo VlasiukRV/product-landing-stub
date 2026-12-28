@@ -7,6 +7,8 @@ a private welcome page and contact forms driven by the backend.
 - **Prod port:** 8098
 - **API client id:** `client_uptarget_co`
 - **Config:** `getBaseConfig('/uptarget-co', …)` + Vite dev proxy for `/api` + `@reference "tailwindcss"` for CSS.
+- **Fonts:** Golos Text and Unbounded through the Astro `fonts` option in `astro.config.mjs`. They are downloaded from
+  Google at build time (the build needs internet access) and served from `/_astro/fonts/`; `Layout.astro` preloads the Latin files.
 
 ## Run
 
