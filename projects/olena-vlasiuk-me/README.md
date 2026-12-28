@@ -30,3 +30,6 @@ All content is in typed TS files in `src/data/`, so the markup does not need to 
 - new venture → add an item with a unique `slug` to `projects` in `about.ts` (the page is generated).
 
 Shared UI: `components/InfoTile.astro`, `layouts/MainLayout.astro`. Icons: `public/images/*.svg`.
+
+Font: Golos Text through the Astro `fonts` option in `astro.config.mjs` (downloaded from Google at build time, served
+from the site). Pages pass their own `description` to `MainLayout`; without it the general one is used.

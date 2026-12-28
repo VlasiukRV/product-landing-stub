@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Font } from 'astro:assets';
 import imageHero from '../assets/olena-vlasiuk.jpg';
 
 import '../styles/global.css';
@@ -12,9 +12,11 @@ interface Props {
     canonical?: string;
 }
 
+const personDescription = "Olena Vlasiuk, Ph.D. – Expert in Digital Transformation, Business Strategy, and Academic Research. Shaping future digital ecosystems through innovative solutions.";
+
 const {
     title = "Olena Vlasiuk, Ph. D. — About Me",
-    description = "Olena Vlasiuk, Ph.D. – Expert in Digital Transformation, Business Strategy, and Academic Research. Shaping future digital ecosystems through innovative solutions.",
+    description = personDescription,
     image = "/images/webclip.png",
     canonical
 } = Astro.props;
@@ -29,13 +31,15 @@ const currentPath = pathname.replace(/\/$/, "") || "/";
 const isActive = (path: string) =>
     currentPath === path
         ? "text-[#c1eb70] border-b-2 border-[#c1eb70]"
-        : "text-white/60 hover:text-white transition-colors";
+        : "text-white/80 hover:text-white transition-colors";
 ---
 
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <Font cssVariable="--golos-text" preload={[{ subset: "latin" }]} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -75,28 +79,25 @@ const isActive = (path: string) =>
             "https://uptarget.co/",
             "https://olenavlasiuk.youcanbook.me/"
       ],
-        "description": description
+        "description": personDescription
     })} />
 
     <ClientRouter />
-    <style is:global>
-        @font-face {
-            font-weight: 400; font-style: normal; font-display: swap;
-        }
-        body { font-family: 'Golos Text', sans-serif; }
-    </style>
 </head>
 
 <body class="bg-[#3e5153] text-white antialiased">
 <div class="flex flex-col lg:flex-row min-h-screen relative">
 
-    <aside class="lg:sticky lg:top-0 lg:h-screen w-full lg:w-[700px] lg:min-w-[700px] lg:max-w-[700px] flex flex-col z-50"
+    <aside class="lg:sticky lg:top-0 lg:h-screen w-full lg:w-[36.5vw] lg:max-w-[700px] lg:shrink-0 flex flex-col z-50"
            transition:persist>
         <div class="relative w-full h-[450px] md:h-[650px] lg:h-full lg:flex-1 overflow-hidden">
             <Image
                     src={imageHero}
                     alt="Olena Vlasiuk"
                     loading="eager"
+                    fetchpriority="high"
+                    widths={[480, 750, 1000]}
+                    sizes="(min-width: 1024px) min(36.5vw, 700px), 100vw"
                     class="absolute inset-0 w-full h-full object-cover object-[center_20%]"
                     transition:name="hero-image"
             />
@@ -127,7 +128,7 @@ const isActive = (path: string) =>
         </div>
     </aside>
 
-    <main class="flex-1 flex flex-col relative">
+    <main class="flex-1 min-w-0 flex flex-col relative">
         <nav class="sticky top-0 z-[100] bg-[#3e515380] backdrop-blur-[15px] w-full py-6 px-4">
             <div class="max-w-[590px] mx-auto flex justify-center gap-6 md:gap-10 text-sm md:text-base">
                 <a href="/" class={isActive("/")}>About Me</a>
@@ -137,7 +138,7 @@ const isActive = (path: string) =>
             </div>
         </nav>
 
-        <div class="px-6 py-10 md:px-20 lg:py-24 max-w-5xl mx-auto">
+        <div class="px-6 py-10 md:px-20 lg:px-10 2xl:px-20 lg:py-24 max-w-5xl mx-auto">
             <slot />
         </div>
     </main>

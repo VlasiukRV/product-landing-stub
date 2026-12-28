@@ -3,7 +3,8 @@ import MainLayout from '../layouts/MainLayout.astro';
 import { experiences } from '../data/experience';
 ---
 
-<MainLayout title="Experience — Olena Vlasiuk">
+<MainLayout title="Experience — Olena Vlasiuk"
+            description="Professional experience of Olena Vlasiuk: CEO of Targeted Solutions for Business and Uptarget.co, earlier leadership roles at Luxoft, Master of Code Global and TopLab.">
     <div class="max-w-4xl pb-20">
 
         <h2 class="text-2xl font-semibold mb-4">Professional Experience</h2>
@@ -32,11 +33,11 @@ import { experiences } from '../data/experience';
                                     ) : (
                                         item.company
                                     )}
-                                    <span class="text-white/40 ml-2">— {item.location}</span>
+                                    <span class="text-white/80 ml-2">— {item.location}</span>
                                 </div>
                             </div>
 
-                            <ul class="mt-4 space-y-2 text-white/70 text-sm leading-relaxed list-disc list-inside">
+                            <ul class="mt-4 space-y-2 text-white/80 text-sm leading-relaxed list-disc list-inside">
                                 {item.description.map(point => (
                                         <li>{point}</li>
                                 ))}

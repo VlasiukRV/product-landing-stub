@@ -13,17 +13,17 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 ---
 
-<MainLayout title={`${project.title} — Olena Vlasiuk`}>
-    <div class="flex flex-col xl:flex-row gap-10 items-start">
+<MainLayout title={`${project.title} — Olena Vlasiuk`} description={`${project.title}: ${project.description} Olena Vlasiuk, ${project.role}.`}>
+    <div class="flex flex-col 2xl:flex-row gap-10 items-start">
 
-        <section class="flex-1 min-w-[300px] lg:min-w-[530px]">
+        <section class="flex-1 min-w-0">
             <h2 class="text-3xl font-bold mb-4 text-white">{project.title}</h2>
             <div class="h-[2px] bg-[#a4f1f6] w-24 mb-8"></div>
 
             <div class="space-y-6 text-lg leading-relaxed text-white/80">
                 {project.content.split('\n').map(p => p && <p>{p}</p>)}
 
-                <p class="pt-10 text-xs opacity-60 border-t border-white/10 italic">
+                <p class="pt-10 text-xs border-t border-white/10 italic">
                     All products are developed under the umbrella of
                     <a href="https://tsb-enterprise.com/" target="_blank" class="text-[#a4f1f6] underline">
                         Targeted Solutions for Business LLC
@@ -33,7 +33,7 @@ const { project } = Astro.props;
             </div>
         </section>
 
-        <aside class="w-full xl:w-[380px]">
+        <aside class="w-full md:max-w-[380px] 2xl:w-[380px] 2xl:shrink-0">
             <InfoTile
                     type={project.type as any}
                     title={project.title}
