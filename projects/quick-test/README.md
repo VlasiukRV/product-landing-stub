@@ -5,7 +5,7 @@ Quizzes are JSON files; every file becomes its own page.
 
 - **URL:** https://quick-test.tsb-enterprise.com
 - **Prod port:** 8100
-- **Config:** full config in `astro.config.mjs` (not `getBaseConfig`, same settings).
+- **Config:** `getBaseConfig('/quick-test', …)`
 
 ## Run
 

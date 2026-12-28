@@ -69,8 +69,7 @@ projects/<site>/
 
 `projects/base-astro.config.mjs` is the shared default. Sites that need more spread it and
 override fields. `tsb-enterprise` and `uptarget-co` also pass `apiClientId` to get the dev proxy for `/api`.
-`owl-solution`, `dynamic-ui-bridge`, `quick-test` and `roast-order` still have a full
-copy-pasted config instead of `getBaseConfig` – functionally the same.
+All sites use it.
 
 Build output: `outDir = ../../storage/<site>` → `storage/<site>/` at the repo root (git-ignored).
 
@@ -131,5 +130,4 @@ and `projects/<site>/`. It does not use `Dockerfile`, `docker-compose.yml`, `ngi
 - college-website: both schedule JSON files have `"id": "group-b"`.
 - uptarget-co `/welcome` is protected only on the client side (see `projects/uptarget-co/README.md`).
 - Leftovers not used by the build: `projects/owl-solution/owl-solution-engine/`, `projects/vlasiuk-me/css/`.
-- Four sites duplicate the base config instead of calling `getBaseConfig`.
 - No linting, formatting, type-checking or tests are configured.

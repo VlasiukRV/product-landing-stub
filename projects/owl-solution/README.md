@@ -5,7 +5,7 @@ One-page product landing for **OWL** – a business automation / IoT platform
 
 - **URL:** https://owl-solution.tsb-enterprise.com
 - **Prod port:** 8091
-- **Config:** full config in `astro.config.mjs` (not `getBaseConfig`, same settings).
+- **Config:** `getBaseConfig('/owl-solution', …)`
 
 ## Run
 
@@ -26,4 +26,3 @@ Static only: no Vue islands, no data files, no API calls.
 ## Notes
 
 - Decide whether `owl-solution-engine/` is still needed; if not, delete it.
-- Can be moved to `getBaseConfig('/owl-solution', 'https://owl-solution.tsb-enterprise.com/')`.

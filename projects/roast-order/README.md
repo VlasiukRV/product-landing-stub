@@ -4,7 +4,7 @@ Demo online coffee shop: roasted coffee and brewing equipment, a multi-step orde
 
 - **URL:** https://roast-order.tsb-enterprise.com
 - **Prod port:** 8099
-- **Config:** full config in `astro.config.mjs` (not `getBaseConfig`, same settings).
+- **Config:** `getBaseConfig('/roast-order', …)`
 
 ## Run
 

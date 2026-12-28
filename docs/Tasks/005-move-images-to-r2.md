@@ -52,8 +52,8 @@ The request said "R3"; this plan assumes **Cloudflare R2**. With AWS S3 only ste
 - [ ] Set CORS only if an image is read by JS, `fetch` or a CSS mask.
 
 ### 3. Code
-- [ ] Add the `asset()` helper and `ASSETS_URL` to the shared config. Move dynamic-ui-bridge, owl-solution,
-      quick-test and roast-order to `getBaseConfig` first, so it is set in one place.
+- [ ] Add the `asset()` helper and `ASSETS_URL` to the shared config. All sites already use
+      `getBaseConfig`, so it is set in one place.
 - [ ] Dev: serve `media/<site>/` locally when `ASSETS_URL` is empty, so offline work is still possible.
 - [ ] Add `scripts/sync-media.sh` (`rclone copy`, no deletes) and run it **before** the site deploy.
 

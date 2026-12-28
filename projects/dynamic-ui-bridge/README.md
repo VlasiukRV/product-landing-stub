@@ -5,7 +5,7 @@ database and builds lists, forms, dashboards and a REST API from its metadata.
 
 - **URL:** https://dynamic-ui.tsb-enterprise.com
 - **Prod port:** 8092
-- **Config:** full config in `astro.config.mjs` (not `getBaseConfig`, same settings).
+- **Config:** `getBaseConfig('/dynamic-ui-bridge', …)`
 - **Design source:** `input/dynamic-ui-bridge/index.html` (static HTML mock-up + images).
 
 ## Run
