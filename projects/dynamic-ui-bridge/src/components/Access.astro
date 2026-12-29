@@ -72,6 +72,9 @@ const actions = ['Read', 'Create', 'Update', 'Delete'];
         gap: 48px;
         align-items: start;
     }
+    .split > * {
+        min-width: 0;
+    }
     .intro {
         margin: 16px 0 32px;
     }
@@ -146,6 +149,20 @@ const actions = ['Read', 'Create', 'Update', 'Delete'];
     @media (max-width: 960px) {
         .split {
             grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 480px) {
+        th,
+        td {
+            padding: 10px 6px;
+        }
+        th:first-child,
+        td:first-child {
+            padding-left: 16px;
+        }
+        th {
+            font-size: 10px;
+            letter-spacing: 0;
         }
     }
 </style>

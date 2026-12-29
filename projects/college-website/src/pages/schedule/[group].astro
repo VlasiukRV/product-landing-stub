@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 const { group } = Astro.params;
 const scheduleModule = await import(`../../data/schedule/${group}.json`);
 const data = scheduleModule.default;
+const groupName = groups.find((g) => g.id === group)?.name ?? data.name;
 
 const days = [
     { label: "Понеділок", key: "monday" },
@@ -23,6 +24,8 @@ const days = [
 
 <PageLayout
         title={`Група ${data.name}`}
+        metaTitle={`Розклад занять: ${groupName}`}
+        description={`Розклад занять, ${groupName} (${data.specialty}) Благовіщенського професійного ліцею: предмети, викладачі та аудиторії на тиждень.`}
         breadcrumbs={[{ label: "Розклад", href: "/schedule" }, { label: data.name }]}
 >
     <section class="max-w-6xl mx-auto px-6 py-12">

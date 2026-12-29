@@ -22,7 +22,7 @@ import cultureItems from '../data/culture.json';
                     <div class={`relative flex flex-col xl:flex-row w-full h-auto xl:h-[350px] 2xl:h-[450px] bg-[#f4f4f4] ${isReverse ? 'xl:flex-row-reverse' : ''}`}>
 
                         <div class="relative w-full xlw-1/2 flex items-center justify-end bg-[#ffdd00cc] overflow-hidden min-h-[280px] xl:min-h-0">
-                            <img src={item.image} class="absolute inset-0 w-full h-full object-cover opacity-20 z-[1]" alt="" />
+                            <img src={item.image} loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-20 z-[1]" alt="" />
 
                             <h3 class="culture-item-title relative z-[5] w-full text-center xl:text-right font-semibold text-[28px] xl:text-[50px] leading-[32px] xl:leading-[72px] xl:px-[80px]">
                                 {item.title}

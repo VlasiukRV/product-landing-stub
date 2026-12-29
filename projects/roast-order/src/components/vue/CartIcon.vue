@@ -31,6 +31,7 @@ onMounted(() => {
 
 <template>
   <a href="/cart"
+     aria-label="Cart"
      class="group relative p-2 hover:bg-white/10 rounded-full transition"
      @click.prevent="navigateToCart">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-cream" fill="none" viewBox="0 0 24 24"

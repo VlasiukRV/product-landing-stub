@@ -15,7 +15,11 @@ const { product } = Astro.props;
 const { Content, headings } = await render(product);
 ---
 
-<Layout title={product.data.name}>
+<Layout
+        title={`${product.data.name} | Freshly Roasted Coffee`}
+        description={`${product.data.name}: ${product.data.description} Order freshly roasted coffee and equipment online.`}
+        image={product.data.image}
+>
     <main class="min-h-screen pt-32 pb-20 px-4">
         <article class="max-w-5xl mx-auto">
 

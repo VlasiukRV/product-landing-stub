@@ -19,7 +19,8 @@ function getApiProxy(apiClientId) {
 }
 
 // apiClientId: set it only for sites that call the backend.
-export function getBaseConfig(projectDir, siteUrl, { apiClientId } = {}) {
+// sitemapExclude: paths of pages that must not be in the sitemap, e.g. ['/welcome/'].
+export function getBaseConfig(projectDir, siteUrl, { apiClientId, sitemapExclude = [] } = {}) {
     return {
         site: siteUrl,
         base: '/',
@@ -30,7 +31,7 @@ export function getBaseConfig(projectDir, siteUrl, { apiClientId } = {}) {
         compressHTML: true,
         integrations: [
             vue(),
-            sitemap(),
+            sitemap({ filter: (page) => !sitemapExclude.includes(new URL(page).pathname) }),
         ],
         markdown: {
             shikiConfig: { theme: 'dracula' },

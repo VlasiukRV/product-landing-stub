@@ -2,6 +2,8 @@
 
 index index.html;
 
+error_page 404 /404.html;
+
 location ~* \.(?:xml|txt)$ {
     try_files $uri =404;
     add_header Content-Type $content_type;
@@ -19,7 +21,7 @@ location ~* \.(?:jpg|jpeg|gif|png|ico|svg|webp|woff2?)$ {
 }
 
 location / {
-    try_files $uri $uri/ /index.html;
+    try_files $uri $uri/ =404;
     add_header Cache-Control "no-cache";
     proxy_set_header X-Forwarded-Port 80;
     proxy_set_header X-Forwarded-Host $host;

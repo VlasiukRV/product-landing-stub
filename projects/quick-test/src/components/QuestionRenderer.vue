@@ -37,7 +37,7 @@ onMounted(() => {
 
 <template>
   <div class="py-4">
-    <h3 class="text-xl font-bold mb-6 text-slate-800">{{ question.text }}</h3>
+    <h2 class="text-xl font-bold mb-6 text-slate-800">{{ question.text }}</h2>
 
     <div v-if="question.image" class="mb-8 flex justify-center p-6 bg-white border border-slate-100 rounded-3xl shadow-sm">
       <img

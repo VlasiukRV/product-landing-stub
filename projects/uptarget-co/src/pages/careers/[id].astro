@@ -20,7 +20,10 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Layout title={entry.data.title}>
+<Layout
+        title={`${entry.data.title} | Careers at Uptarget`}
+        description={`${entry.data.title}: open position at Uptarget, a technology consultancy and software development company. Read the details and apply online.`}
+>
     <Navbar slot="header" />
 
     <main class="bg-white pt-32 pb-24">

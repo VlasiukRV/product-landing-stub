@@ -10,13 +10,15 @@ interface Props {
     description?: string
     image?: string
     canonical?: string
+    noindex?: boolean
 }
 
 const {
     title = 'Auto Body Atelier | Collision Repair in WA',
     description = 'Professional collision repair, dent removal and auto painting in WA',
     image = '/img/og-image.png',
-    canonical
+    canonical,
+    noindex = false
 } = Astro.props
 
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site);
@@ -34,7 +36,7 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.vue';
+---
+
+<Layout title="Page Not Found | Uptarget" noindex>
+    <Navbar slot="header" />
+
+    <div class="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-24">
+        <p class="font-unbounded text-7xl font-bold text-orange mb-4">404</p>
+        <h1 class="font-unbounded text-3xl md:text-5xl font-bold mb-6">Page Not Found</h1>
+        <p class="text-lg text-black/80 mb-10">Sorry, this page does not exist or has been moved.</p>
+        <a href="/" class="button-cta">Back to Home</a>
+    </div>
+
+    <Footer slot="footer" />
+
+    <ContactModal
+            slot="modal_form"
+            client:visible
+            formName="contact_form"
+    />
+</Layout>

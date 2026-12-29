@@ -83,3 +83,16 @@
         &:hover { text-decoration: underline; }
     }
 }
+
+/* Long Ukrainian words must wrap instead of widening the page on narrow screens. */
+@layer base {
+    h1, h2, h3, h4 {
+        overflow-wrap: anywhere;
+    }
+
+    @media (width < 480px) {
+        h1, h2, h3, h4 {
+            hyphens: auto;
+        }
+    }
+}

@@ -11,9 +11,12 @@ const allProducts = productsEntries.map(entry => ({
 
 ---
 
-<Layout title="Your Cart | Freshly Roasted Coffee">
+<Layout
+        title="Your Cart | Freshly Roasted Coffee"
+        description="Choose freshly roasted coffee and equipment, review your cart and place the order online."
+>
     <main class="min-h-screen pt-20 md:p-20">
-
+            <h1 class="sr-only">Your Order</h1>
 
             <CoffeeShop client:only="vue" initialProducts={allProducts} />
 

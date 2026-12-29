@@ -7,7 +7,7 @@ category: "Equipment"
 isBestSeller: true
 ---
 
-### Description:
+## Description:
 
 Handcrafted ceramic pour-over for precise heat retention and elegant brewing.
 

@@ -6,8 +6,11 @@ import { Image } from 'astro:assets';
 import carHoodImg from '../assets/img/car-open-hood.jpg';
 ---
 
-<MainLayout title="Schedule an Appointment | Auto Body Atelier">
-    <main class="relative min-h-screen flex items-center overflow-hidden bg-[#050505]">
+<MainLayout
+        title="Schedule an Appointment | Auto Body Atelier"
+        description="Schedule a collision repair, dent removal or painting appointment at Auto Body Atelier in Battle Ground, WA. Pick a date and time online."
+>
+    <div class="relative min-h-screen flex items-center overflow-hidden bg-[#050505]">
 
         <!-- Background -->
         <div class="absolute inset-0 z-0">
@@ -72,5 +75,5 @@ import carHoodImg from '../assets/img/car-open-hood.jpg';
 
             </div>
         </section>
-    </main>
+    </div>
 </MainLayout>

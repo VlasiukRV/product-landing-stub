@@ -10,6 +10,7 @@ interface Props {
     description?: string;
     image?: string;
     canonical?: string;
+    noindex?: boolean;
 }
 
 const personDescription = "Olena Vlasiuk, Ph.D. – Expert in Digital Transformation, Business Strategy, and Academic Research. Shaping future digital ecosystems through innovative solutions.";
@@ -18,7 +19,8 @@ const {
     title = "Olena Vlasiuk, Ph. D. — About Me",
     description = personDescription,
     image = "/images/webclip.png",
-    canonical
+    canonical,
+    noindex = false
 } = Astro.props;
 
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site);
@@ -43,7 +45,7 @@ const isActive = (path: string) =>
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
 

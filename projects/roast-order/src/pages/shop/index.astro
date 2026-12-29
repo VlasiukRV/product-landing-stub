@@ -16,8 +16,11 @@ const groups = formattedProducts.reduce((acc, p) => {
 const categories = Object.keys(groups).map(name => ({ name, products: groups[name] }));
 ---
 
-<Layout title="Our Coffee | Freshly Roasted">
-    <main class="min-h-screen py-[100px] px-4">
+<Layout
+        title="Our Coffee | Freshly Roasted"
+        description="Our selection of freshly roasted single-origin coffee beans and brewing equipment, with prices and tasting notes."
+>
+    <main class="min-h-screen pt-[150px] pb-[100px] px-4">
         <div class="max-w-6xl mx-auto">
             <h1 class="text-5xl font-display text-coffee-cream text-center mb-12">Our Selection</h1>
 

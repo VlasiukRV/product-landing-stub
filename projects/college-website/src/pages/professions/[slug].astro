@@ -25,7 +25,8 @@ const { profession } = Astro.props;
 ---
 
 <PageLayout
-
+        metaTitle={profession.title}
+        description={`${profession.shortDescription} Навчання у Благовіщенському професійному ліцеї.`}
         breadcrumbs={[
             { label: "Професії", href: "/professions" },
             { label: profession.title }

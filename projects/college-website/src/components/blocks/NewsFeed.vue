@@ -19,7 +19,7 @@ const formatDate = (dateString) => {
         class="group flex flex-col bg-white border border-slate-100 rounded-3xl overflow-hidden hover:shadow-card transition-all duration-300"
     >
       <div v-if="item.image" :class="isSidebar ? 'aspect-[21/9]' : 'aspect-video'" class="relative overflow-hidden">
-        <img :src="item.image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <img :src="item.image" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       </div>
 
       <div class="p-5 flex-1 flex flex-col">

@@ -16,11 +16,11 @@ mechanism that is not part of this repository.
 |------|---------|
 | `package.json` | Single dependency set for all sites (Astro 7, Vue 3, Tailwind 4, nanostores, swiper) and the `build:all` / `dev` / `build` scripts. |
 | `.npmrc` | `hoist=true`, `auto-install-peers=true` – sites resolve packages from the root `node_modules`. |
-| `projects/base-astro.config.mjs` | `getBaseConfig(projectDir, siteUrl)` – shared Astro config (static output, Vue, sitemap, Tailwind via Vite, sharp images, shared caches). |
+| `projects/base-astro.config.mjs` | `getBaseConfig(projectDir, siteUrl, options)` – shared Astro config (static output, Vue, sitemap, Tailwind via Vite, sharp images, shared caches). |
 | `projects/<site>/` | One Astro site: `astro.config.mjs`, `src/`, `public/`. No per-site `package.json`. |
 | `nginx/nginx.conf` | One `server {}` block per site (port → document root). |
 | `nginx/common_settings.inc` | gzip settings. |
-| `nginx/site_template.inc` | Caching rules and SPA-style fallback (`try_files … /index.html`). |
+| `nginx/site_template.inc` | Caching rules and the 404 page (`error_page 404 /404.html`). |
 | `nginx/site_api_template.inc` | `/api/` proxy to `host.docker.internal:8000`, adds the `X-Client-ID` header. |
 | `Dockerfile` | Development image `astro-dev:local`: Node 22 and the root dependencies, shared by all sites. |
 | `docker-compose.yml` | One dev service per site (service name = folder name); mounts the repository, with `node_modules` from the image. |
@@ -63,12 +63,15 @@ projects/<site>/
 - **Interactivity:** Vue 3 components hydrated as Astro islands (`client:*` directives);
   shared client state via `nanostores` (`@nanostores/vue`).
 - **Styling:** Tailwind CSS 4 through `@tailwindcss/vite`; stylesheets are inlined (`inlineStylesheets: 'always'`).
-- **SEO:** `@astrojs/sitemap` + `robots.txt.ts` that points to `sitemap-index.xml`.
+- **SEO:** `@astrojs/sitemap` + `robots.txt.ts` that points to `sitemap-index.xml`. Layouts set the title,
+  description, canonical URL and Open Graph tags. The `noindex` layout prop hides a page from search engines;
+  `sitemapExclude` in `getBaseConfig` also removes it from the sitemap.
+- **404:** every site has `src/pages/404.astro`, built to `404.html`. The web server must return it with status 404.
 
 ## Configuration
 
 `projects/base-astro.config.mjs` is the shared default. Sites that need more spread it and
-override fields. `tsb-enterprise` and `uptarget-co` also pass `apiClientId` to get the dev proxy for `/api`.
+override fields. `uptarget-co` passes `sitemapExclude`; `tsb-enterprise` and `uptarget-co` also pass `apiClientId` to get the dev proxy for `/api`.
 All sites use it.
 
 Build output: `outDir = ../../storage/<site>` → `storage/<site>/` at the repo root (git-ignored).
@@ -118,7 +121,7 @@ and `projects/<site>/`. It does not use `Dockerfile`, `docker-compose.yml`, `ngi
 ## Adding a new site
 
 1. Create `projects/<site>/` with `astro.config.mjs` using `getBaseConfig('/<site>', '<url>')`.
-2. Add `src/pages/index.astro`, `src/pages/robots.txt.ts`, `src/styles/global.css`.
+2. Add `src/pages/index.astro`, `src/pages/404.astro`, `src/pages/robots.txt.ts`, `src/styles/global.css`.
 3. Add a service with the next free port to `docker-compose.yml` (copy an existing one).
 4. Add a `server {}` block with the same port in `nginx/nginx.conf`
    (and `set $client_id …` + `site_api_template.inc` if it needs the API).
@@ -126,6 +129,11 @@ and `projects/<site>/`. It does not use `Dockerfile`, `docker-compose.yml`, `ngi
 
 ## Known issues / tech debt
 
+- The production Nginx still answers unknown URLs with the home page and status 200 until its config gets the
+  same change as `nginx/site_template.inc`.
+- roast-order.tsb-enterprise.com has no DNS record.
+- auto-body-shop: the Calendly link in `BookingCalendar.vue` is a placeholder (`YOUR_USERNAME`).
+- college-website: `/news`, `/documents`, `/reports`, `/public` and `/admin` are linked but do not exist.
 - auto-body-shop booking forms only simulate sending (task 004).
 - college-website: both schedule JSON files have `"id": "group-b"`.
 - uptarget-co `/welcome` is protected only on the client side (see `projects/uptarget-co/README.md`).

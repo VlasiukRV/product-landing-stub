@@ -7,7 +7,7 @@ category: "Roasted Coffee"
 isBestSeller: true
 ---
 
-### Description:
+## Description:
 
 Full-bodied, earthy with a spicy, dark chocolate finish.
 

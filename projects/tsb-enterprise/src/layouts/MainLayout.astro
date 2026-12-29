@@ -7,13 +7,15 @@ interface Props {
     description?: string;
     image?: string;
     canonical?: string;
+    noindex?: boolean;
 }
 
 const {
     title = "Targeted Solutions for Business",
     description = "U.S.-based technology umbrella company managing Uptarget and innovative ventures in automation, industrial IoT, and digital transformation.",
     image = "/img/og-image.jpg",
-    canonical
+    canonical,
+    noindex = false
 } = Astro.props;
 
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site);
@@ -35,7 +37,7 @@ const ogImageURL = new URL(image, Astro.site);
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />

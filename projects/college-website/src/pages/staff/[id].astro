@@ -15,6 +15,7 @@ const { person } = Astro.props;
 
 <PageLayout
         title={person.name}
+        description={`${person.name}, ${person.position}. Викладач Благовіщенського професійного ліцею: спеціалізація, відділ та контактна інформація.`}
         breadcrumbs={[
             { label: "Педагогічний колектив", href: "/staff" },
             { label: person.name }

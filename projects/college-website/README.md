@@ -24,14 +24,15 @@ SITE_NAME=college-website npm run build   # -> storage/college-website/
 | `/schedule`, `/schedule/[group]` | Group schedules with day tabs. |
 | `/staff`, `/staff/[id]` | Staff list and personal pages. |
 
-Layouts: `BaseLayout.astro` (header/footer) and `PageLayout.astro` (inner pages with breadcrumbs).
+Layouts: `BaseLayout.astro` (header/footer, SEO tags) and `PageLayout.astro` (inner pages with breadcrumbs).
+Pass `title` and `description` to `PageLayout`; use `metaTitle` when the page title must differ from the visible one.
 
 ## Data (`src/data/`)
 
 | File | Used by | Format |
 |------|---------|--------|
 | `news.json` | `NewsList.astro` | `{ id, title, slug, date, rawDate, category, excerpt, … }` |
-| `fb-news.json` | `NewsFeed.vue` | Posts imported from Facebook: `{ id, text, … }` |
+| `fb-news.json` | `NewsFeed.vue` | Posts imported from Facebook: `{ id, text, image, … }`. Facebook image links expire, so save images to `public/images/` or leave `image` empty. |
 | `staff.ts` | `/staff` | `{ id, name, position, category, department, email, phone, bio, image }` |
 | `groups.json` | `/schedule`, `getStaticPaths` | `[{ id, name }]` – `id` must match a file in `schedule/` |
 | `schedule/<group-id>.json` | `/schedule/[group]` | `{ id, name, schedule: { monday: [{ time, subject, teacher, room }], … } }` |

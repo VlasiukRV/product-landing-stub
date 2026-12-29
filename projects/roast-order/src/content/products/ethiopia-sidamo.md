@@ -7,7 +7,7 @@ category: "Roasted Coffee"
 isBestSeller: true
 ---
 
-### Description: 
+## Description: 
 
 Berry notes, light roast with a floral aroma.
 

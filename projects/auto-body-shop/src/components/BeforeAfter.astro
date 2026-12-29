@@ -41,14 +41,14 @@ const { bodyRepairCases, paintJobs } = Astro.props;
             <h3 class="text-xl mb-6 text-orange-500 font-bold tracking-widest uppercase">
                 Structural Repair
             </h3>
-            <BeforeAfterSlider slides={bodyRepairCases} client:load />
+            <BeforeAfterSlider slides={bodyRepairCases} client:visible />
         </div>
 
         <div>
             <h3 class="text-xl mb-6 text-orange-500 font-bold tracking-widest uppercase">
                 Premium Painting
             </h3>
-            <BeforeAfterSlider slides={paintJobs} client:load />
+            <BeforeAfterSlider slides={paintJobs} client:visible />
         </div>
     </div>
 </section>

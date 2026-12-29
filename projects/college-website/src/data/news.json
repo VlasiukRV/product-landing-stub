@@ -7,7 +7,7 @@
     "rawDate": "2026-02-01",
     "category": "academic",
     "excerpt": "У коледжі стартував новий навчальний семестр для всіх груп.",
-    "image": "/img/base_news_img.png"
+    "image": "/img/base_news_img.webp"
   },
   {
     "id": "news-002",
@@ -17,7 +17,7 @@
     "rawDate": "2026-02-05",
     "category": "schedule",
     "excerpt": "Внесено зміни до розкладу занять для першокурсників.",
-    "image": "/img/base_news_img.png"
+    "image": "/img/base_news_img.webp"
   },
   {
     "id": "news-003",
@@ -27,7 +27,7 @@
     "rawDate": "2026-02-10",
     "category": "events",
     "excerpt": "Запрошуємо абітурієнтів та батьків на день відкритих дверей.",
-    "image": "/img/base_news_img.png"
+    "image": "/img/base_news_img.webp"
   },
   {
     "id": "news-004",
@@ -37,7 +37,7 @@
     "rawDate": "2026-02-15",
     "category": "achievements",
     "excerpt": "Команда коледжу здобула перше місце у технічному конкурсі.",
-    "image": "/img/base_news_img.png"
+    "image": "/img/base_news_img.webp"
   },
   {
     "id": "news-005",
@@ -47,7 +47,7 @@
     "rawDate": "2026-02-20",
     "category": "college",
     "excerpt": "Коледж отримав нове обладнання для лабораторій.",
-    "image": "/img/base_news_img.png"
+    "image": "/img/base_news_img.webp"
   },
   {
     "id": "news-006",
@@ -57,6 +57,6 @@
     "rawDate": "2026-02-25",
     "category": "projects",
     "excerpt": "Створено новий медіа-центр для студентів.",
-    "image": "/img/base_news_img.png"
+    "image": "/img/base_news_img.webp"
   }
 ]

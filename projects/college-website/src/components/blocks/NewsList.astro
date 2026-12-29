@@ -1,7 +1,7 @@
 ---
 // components/blocks/NewsList.astro
 const { news = [] } = Astro.props;
-const defaultImage = "/images/default-news.png";
+const defaultImage = "/img/base_news_img.webp";
 ---
 
 
@@ -18,7 +18,8 @@ const defaultImage = "/images/default-news.png";
 
                     <img
                             src={item.image || defaultImage}
-                            alt={item.title}
+                            alt=""
+                            loading="lazy"
                             class="w-full h-full object-cover opacity-40 mix-blend-overlay transition-all duration-700 group-hover:scale-110 group-hover:opacity-30"
                     />
 

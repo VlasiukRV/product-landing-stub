@@ -26,7 +26,7 @@
                         alt="Before repair"
                         width="800"
                         height="600"
-                        :loading="index === 0 ? 'eager' : 'lazy'"
+                        loading="lazy"
                         decoding="async"
                 />
 

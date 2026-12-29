@@ -52,4 +52,11 @@
         height: 200px !important;
         flex: none !important;
     }
+
+    @media (width < 640px) {
+        .team-avatar {
+            width: 140px !important;
+            height: 160px !important;
+        }
+    }
 }

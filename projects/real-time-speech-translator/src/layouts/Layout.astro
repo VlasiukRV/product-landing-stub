@@ -8,12 +8,14 @@ interface Props {
     title?: string;
     description?: string;
     image?: string;
+    noindex?: boolean;
 }
 
 const {
     title = "Real-Time AI Speech Translation | Millisecond Latency Engine",
     description = "Next-generation language bridging infrastructure for live events and broadcasts. High-precision, transformer-based AI translation with millisecond latency.",
-    image = "/img/og-translator.png"
+    image = "/img/og-translator.jpg",
+    noindex = false
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://speech-translator.tsb-enterprise.com");
@@ -28,8 +30,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://speech-t
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
-    <meta name="robots" content="index, follow" />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    <meta name="robots" content={noindex ? "noindex" : "index, follow"} />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url} />
@@ -45,8 +47,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://speech-t
     <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
     <meta name="keywords" content="AI, real-time translation, speech-to-text, low latency, websocket audio, transformer models, TSB, Targeted Solutions for Business " />
-    <meta name="theme-color" content="#0f172a" /> <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="icon" type="image/svg+xml" href="/img/favicon.png" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
 

@@ -2,7 +2,20 @@
 import { ClientRouter } from "astro:transitions";
 import '../styles/global.css';
 
-const { title = 'TestFlow', description = 'Simple quiz platform' } = Astro.props;
+interface Props {
+    title?: string;
+    description?: string;
+    noindex?: boolean;
+}
+
+const {
+    title = 'TestFlow',
+    description = 'Free online quizzes to practice math and geography: division, multiplication, maps of Europe and US states. See your mistakes and improve your score.',
+    noindex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL('/img/og-image.jpg', Astro.site);
 ---
 
 <!DOCTYPE html>
@@ -13,6 +26,14 @@ const { title = 'TestFlow', description = 'Simple quiz platform' } = Astro.props
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,8 +42,7 @@ const { title = 'TestFlow', description = 'Simple quiz platform' } = Astro.props
             rel="stylesheet"
     />
 
-    <!-- Favicon (optional) -->
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <ClientRouter />
