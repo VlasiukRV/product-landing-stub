@@ -37,6 +37,49 @@
         @apply px-4 py-2 font-bold text-base text-center;
     }
 
+    /* From tablets up: a ribbon tied diagonally across the top right corner. */
+    @media (width >= 48rem) {
+        .coming-soon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 256px;
+            height: 256px;
+            padding: 0;
+            overflow: hidden;
+            background: none;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        .coming-soon span {
+            position: absolute;
+            top: 113px;
+            right: 113px;
+            width: 400px;
+            padding: 8px 0;
+            white-space: nowrap;
+            font-size: 14px;
+            line-height: 24px;
+            background: linear-gradient(#fde68a, #fcd34d 30%, #f5b921);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            outline: 1px dashed rgba(0, 0, 0, 0.35);
+            outline-offset: -4px;
+            transform: translate(50%, -50%) rotate(45deg);
+        }
+
+        /* Keep the menu clear of the ribbon; wide screens have enough margin. */
+        .site-header {
+            padding-right: max(2rem, calc(240px - (100vw - 80rem) / 2));
+        }
+
+        @media (width < 80rem) {
+            .site-header {
+                padding-right: 240px;
+            }
+        }
+    }
+
     .hero-content {
         position: relative;
         min-height: 80vh;

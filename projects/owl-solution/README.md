@@ -21,6 +21,9 @@ SITE_NAME=owl-solution npm run build   # -> storage/owl-solution/
 - `owl-solution-engine/` – **legacy** hand-written HTML (`index.html`, `index_01.html`,
   `presentation.html`) and CSS. Not part of the Astro build and not served.
 
+The "Coming Soon" ribbon (`.coming-soon` in `styles/global.css`) is a banner on top on phones and a
+diagonal ribbon in the top right corner from 768 px up; `.site-header` leaves room for it next to the menu.
+
 Static only: no Vue islands, no data files, no API calls.
 
 ## Notes
